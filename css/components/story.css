@@ -31,7 +31,7 @@
 }
 
 /* ---------- Enhanced scroll story ---------- */
-@media (min-width: 64em) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 64em) and (min-height: 42em) and (prefers-reduced-motion: no-preference) {
   .story--scroll {
     --p: 0; --pre: 0; --move: 0; --enter: 0;
     height: var(--story-length);
@@ -69,7 +69,9 @@
     max-height: 100%;
     overflow: hidden;
   }
-  .story--scroll:not(.is-active):not(.is-past) .story__text { visibility: hidden; }
+  /* Keyboard users can always reach the text: focus forces it fully visible. */
+  .story--scroll .story__text:focus-within,
+  .story--scroll .story__text:focus-within > * { opacity: 1; transform: none; filter: none; }
   .story--scroll.is-active .story__stage,
   .story--scroll.is-active .story__text { will-change: transform, opacity; }
 

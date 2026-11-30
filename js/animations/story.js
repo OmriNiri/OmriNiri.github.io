@@ -5,7 +5,7 @@
 import { reducedMotion, onScrollFrame, clamp, range } from '../lib/motion.js';
 
 const CONFIG = Object.freeze({
-  minWidth: '(min-width: 64em)', // below this: stacked, no scroll track
+  minWidth: '(min-width: 64em) and (min-height: 42em)', // below this (narrow or short screens): no scroll track
   preEnd: 0.3,                    // stage "grows in" 0 -> preEnd (scale 1.12 -> 1)
   moveStart: 0.3, moveEnd: 0.6,   // stage glides left
   enterStart: 0.32, enterEnd: 0.62, // text card slides in + children stagger
