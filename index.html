@@ -209,6 +209,116 @@
           <div class="story__stage">
             <!-- RAG pipeline animation: owned by css/components/rag-pipeline.css + js/animations/rag-pipeline.js -->
             <figure class="rag-pipeline diagram-panel" id="rag-pipeline" aria-labelledby="rag-caption">
+              <svg class="diagram" viewBox="0 0 480 598" role="img" aria-labelledby="rp-title rag-caption" focusable="false">
+                <title id="rp-title">RAG pipeline: a question passes gate 1, pgvector returns the top 5 passages, a local LLM answers with quotes, gates 2 and 3 and a verbatim citation check follow, otherwise the system refuses</title>
+
+                <g class="rp-links" fill="none">
+                  <path class="rp-link is-on" data-link="q-g1" pathLength="100" style="--d:100ms" d="M156 54V74"/>
+                  <path class="rp-link is-on" data-link="g1-pg" pathLength="100" style="--d:160ms" d="M156 108V128"/>
+                  <path class="rp-link is-on" data-link="pg-llm" pathLength="100" style="--d:220ms" d="M156 194V254"/>
+                  <path class="rp-link is-on" data-link="llm-g2" pathLength="100" style="--d:280ms" d="M156 302V322"/>
+                  <path class="rp-link is-on" data-link="g2-cc" pathLength="100" style="--d:340ms" d="M156 356V376"/>
+                  <path class="rp-link is-on" data-link="cc-g3" pathLength="100" style="--d:400ms" d="M156 472V492"/>
+                  <path class="rp-link is-on" data-link="g3-ans" pathLength="100" style="--d:460ms" d="M156 526V546"/>
+                  <path class="rp-link rp-link--x" data-link="g1-x" pathLength="100" style="--d:300ms" d="M241 91C300 91 398 140 398 232"/>
+                  <path class="rp-link rp-link--x" data-link="g2-x" pathLength="100" style="--d:420ms" d="M241 339C300 339 366 330 366 286"/>
+                  <path class="rp-link rp-link--x" data-link="g3-x" pathLength="100" style="--d:540ms" d="M241 509C400 509 430 400 430 286"/>
+                </g>
+
+                <g class="rp-packets" aria-hidden="true" fill="none">
+                  <path class="rp-pkt" data-pkt="q-g1" pathLength="100" d="M156 54V74"/>
+                  <path class="rp-pkt" data-pkt="g1-pg" pathLength="100" d="M156 108V128"/>
+                  <path class="rp-pkt" data-pkt="pg-llm" pathLength="100" d="M156 194V254"/>
+                  <path class="rp-pkt" data-pkt="llm-g2" pathLength="100" d="M156 302V322"/>
+                  <path class="rp-pkt" data-pkt="g2-cc" pathLength="100" d="M156 356V376"/>
+                  <path class="rp-pkt" data-pkt="cc-g3" pathLength="100" d="M156 472V492"/>
+                  <path class="rp-pkt" data-pkt="g3-ans" pathLength="100" d="M156 526V546"/>
+                  <path class="rp-pkt" data-pkt="g1-x" pathLength="100" d="M241 91C300 91 398 140 398 232"/>
+                </g>
+
+                <g class="rp-reasons" aria-hidden="true">
+                  <text class="rp-reason" x="252" y="84">low_retrieval_score</text>
+                  <text class="rp-reason" x="252" y="355">model_insufficient_context</text>
+                  <text class="rp-reason" x="252" y="523">no_valid_citation</text>
+                </g>
+
+                <g class="rp-node rp-node--q is-on" data-node="q" style="--i:0">
+                  <rect class="rp-box" x="16" y="8" width="280" height="46" rx="10"/>
+                  <text class="rp-title" x="32" y="27">question · POST /ask</text>
+                  <text class="rp-mono rp-qtext" x="32" y="45">Leave to care for a sick partner?</text>
+                </g>
+
+                <g class="rp-node rp-gate is-on" data-node="g1" style="--i:1">
+                  <rect class="rp-box" x="71" y="74" width="170" height="34" rx="17"/>
+                  <text class="rp-mono rp-t--pass" x="156" y="95" text-anchor="middle">gate 1 · sim ≥ 0.35</text>
+                  <text class="rp-mono rp-t--fail" x="156" y="95" text-anchor="middle">gate 1 · sim &lt; 0.35</text>
+                </g>
+
+                <g class="rp-node rp-node--db is-on" data-node="pg" style="--i:2">
+                  <path class="rp-box" d="M16 137v48a140 9 0 0 0 280 0v-48"/>
+                  <ellipse class="rp-box" cx="156" cy="137" rx="140" ry="9"/>
+                  <text class="rp-title" x="32" y="163">pgvector</text>
+                  <text class="rp-mono rp-top" x="280" y="163" text-anchor="end">top-5</text>
+                  <text class="rp-mono" x="32" y="181">99 chunks · Art. 319–343</text>
+                </g>
+
+                <g class="rp-chips is-on" data-node="chips" style="--i:3">
+                  <g class="rp-chip" style="--j:0"><rect class="rp-box" x="32" y="214" width="40" height="20" rx="6"/><text class="rp-mono rp-sm" x="52" y="228" text-anchor="middle">[1]</text></g>
+                  <g class="rp-chip" style="--j:1"><rect class="rp-box" x="84" y="214" width="40" height="20" rx="6"/><text class="rp-mono rp-sm" x="104" y="228" text-anchor="middle">[2]</text></g>
+                  <g class="rp-chip" style="--j:2"><rect class="rp-box" x="136" y="214" width="40" height="20" rx="6"/><text class="rp-mono rp-sm" x="156" y="228" text-anchor="middle">[3]</text></g>
+                  <g class="rp-chip" style="--j:3"><rect class="rp-box" x="188" y="214" width="40" height="20" rx="6"/><text class="rp-mono rp-sm" x="208" y="228" text-anchor="middle">[4]</text></g>
+                  <g class="rp-chip" style="--j:4"><rect class="rp-box" x="240" y="214" width="40" height="20" rx="6"/><text class="rp-mono rp-sm" x="260" y="228" text-anchor="middle">[5]</text></g>
+                </g>
+
+                <g class="rp-node rp-node--llm is-on" data-node="llm" style="--i:4">
+                  <rect class="rp-box" x="16" y="254" width="280" height="48" rx="10"/>
+                  <text class="rp-title" x="32" y="274">local LLM · llama3.1:8b</text>
+                  <text class="rp-mono" x="32" y="292">JSON answer + quotes</text>
+                </g>
+
+                <g class="rp-node rp-gate is-on" data-node="g2" style="--i:5">
+                  <rect class="rp-box" x="71" y="322" width="170" height="34" rx="17"/>
+                  <text class="rp-mono" x="156" y="343" text-anchor="middle">gate 2 · answered</text>
+                </g>
+
+                <g class="rp-node rp-node--cc is-on" data-node="cc" style="--i:6">
+                  <rect class="rp-box" x="16" y="376" width="280" height="96" rx="10"/>
+                  <text class="rp-title" x="32" y="396">citation check</text>
+                  <text class="rp-mono" x="32" y="414">verbatim · ≥ 4 words</text>
+                  <g class="rp-match is-on" data-node="match">
+                    <rect class="rp-qchip" x="32" y="424" width="248" height="20" rx="6"/>
+                    <text class="rp-mono rp-sm" x="40" y="438">“no more than three days per event”</text>
+                    <path class="rp-tick" d="M33 459l3.5 3.5L43 454" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <text class="rp-mono rp-sm" x="52" y="461">found verbatim in Art. 329h</text>
+                  </g>
+                </g>
+
+                <g class="rp-node rp-gate is-on" data-node="g3" style="--i:7">
+                  <rect class="rp-box" x="71" y="492" width="170" height="34" rx="17"/>
+                  <text class="rp-mono" x="156" y="513" text-anchor="middle">gate 3 · citation ok</text>
+                </g>
+
+                <g class="rp-node rp-node--ans is-on" data-node="ans" style="--i:8">
+                  <rect class="rp-glow" x="16" y="546" width="280" height="44" rx="10"/>
+                  <rect class="rp-box" x="16" y="546" width="280" height="44" rx="10"/>
+                  <text class="rp-title" x="32" y="564">cited answer</text>
+                  <text class="rp-mono" x="32" y="581">answer + verified citations</text>
+                </g>
+
+                <g class="rp-node rp-node--refuse" data-node="refuse" style="--i:9">
+                  <rect class="rp-box" x="332" y="232" width="132" height="54" rx="10"/>
+                  <text class="rp-title" x="346" y="254">refuse</text>
+                  <text class="rp-mono rp-rs rp-rs--base" x="346" y="273">answer withheld</text>
+                  <text class="rp-mono rp-rs rp-rs--g1" x="346" y="273">no model call</text>
+                </g>
+
+                <g class="rp-eval" aria-hidden="true">
+                  <text class="rp-reason" x="332" y="556">eval · CI-gated</text>
+                  <text class="rp-reason" x="332" y="572">hit@5 29/30</text>
+                  <text class="rp-reason" x="332" y="588">37/40 decisions</text>
+                </g>
+              </svg>
+              <p class="diagram-log" aria-hidden="true">check › “no more than three days per event” found verbatim in Art. 329h</p>
               <figcaption id="rag-caption" class="diagram-caption">
                 A question passes gate 1 (similarity ≥ 0.35), pgvector returns the top 5 passages, a local LLM answers with quotes, and every quote is checked verbatim against its passage — or the system refuses.
               </figcaption>
