@@ -26,7 +26,11 @@
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/components/brain.css">
+  <link rel="stylesheet" href="css/components/story.css">
+  <link rel="stylesheet" href="css/components/effects.css">
   <link rel="stylesheet" href="css/components/lock-diagram.css">
+  <link rel="stylesheet" href="css/components/rag-pipeline.css">
   <link rel="stylesheet" href="css/components/search.css">
   <script type="module" src="js/main.js"></script>
 </head>
@@ -59,7 +63,7 @@
       <div class="container hero__grid">
         <div class="hero__text">
           <p class="eyebrow eyebrow--on-navy">Open to work · Zürich, Switzerland</p>
-          <h1 class="hero__name" id="hero-name">Omri <em>Niri</em></h1>
+          <h1 class="hero__name" id="hero-name" data-sheen>Omri <em>Niri</em></h1>
           <p class="hero__title">Full-stack engineer — TypeScript, NestJS, Angular, PostgreSQL</p>
           <ul class="hero__links" aria-label="Profiles and contact">
             <li><a class="btn btn--accent" href="#contact">Get in touch</a></li>
@@ -68,81 +72,8 @@
           </ul>
         </div>
 
-        <!-- Signature element: owned by css/diagram.css + js/diagram.js -->
-        <figure class="hero__diagram" id="systems-diagram" aria-labelledby="diagram-caption">
-          <svg class="diagram" viewBox="0 0 480 384" role="img" aria-labelledby="diagram-title diagram-caption" focusable="false">
-            <title id="diagram-title">Cron-driven service: two pods race for a PostgreSQL advisory lock, the winner works across two databases</title>
-
-            <g class="links" fill="none">
-              <path class="link is-hot" data-link="a-lock" pathLength="100" style="--d:520ms" d="M104 172C104 196 190 190 190 214"/>
-              <path class="link" data-link="b-lock" pathLength="100" style="--d:560ms" d="M376 172C376 196 290 190 290 214"/>
-              <path class="link" pathLength="100" style="--d:180ms" d="M215 56C215 84 104 80 104 112"/>
-              <path class="link" pathLength="100" style="--d:220ms" d="M265 56C265 84 376 80 376 112"/>
-              <path class="link is-hot" data-link="db" pathLength="100" style="--d:800ms" d="M190 268C190 296 104 290 104 318"/>
-              <path class="link is-hot" data-link="db" pathLength="100" style="--d:840ms" d="M290 268C290 296 376 290 376 318"/>
-            </g>
-
-            <g class="packets" aria-hidden="true" fill="none">
-              <path class="pkt pkt--tick" pathLength="100" d="M215 56C215 84 104 80 104 112"/>
-              <path class="pkt pkt--tick" pathLength="100" d="M265 56C265 84 376 80 376 112"/>
-              <path class="pkt pkt--race" pathLength="100" d="M104 172C104 196 190 190 190 214"/>
-              <path class="pkt pkt--race" pathLength="100" d="M376 172C376 196 290 190 290 214"/>
-              <path class="pkt pkt--work" pathLength="100" d="M190 268C190 296 104 290 104 318"/>
-              <path class="pkt pkt--work" pathLength="100" d="M290 268C290 296 376 290 376 318"/>
-            </g>
-
-            <g class="node node--cron" style="--i:0">
-              <rect class="cron-pulse" x="180" y="14" width="120" height="42" rx="10"/>
-              <rect class="box" x="180" y="14" width="120" height="42" rx="10"/>
-              <g class="glyph" fill="none" stroke-linecap="round">
-                <circle cx="201" cy="35" r="6.5"/>
-                <path d="M201 31.5V35l2.5 1.5"/>
-              </g>
-              <text class="mono" x="215" y="39">cron · */5</text>
-            </g>
-
-            <g class="node node--pod is-winner" data-pod="a" style="--i:1">
-              <rect class="box" x="16" y="112" width="176" height="60" rx="10"/>
-              <text class="title" x="30" y="137">pod-a</text>
-              <text class="status status--acq" x="30" y="157">acquired</text>
-              <text class="status status--skip" x="30" y="157">skipped — lock held</text>
-            </g>
-
-            <g class="node node--pod is-loser" data-pod="b" style="--i:2">
-              <rect class="box" x="288" y="112" width="176" height="60" rx="10"/>
-              <text class="title" x="302" y="137">pod-b</text>
-              <text class="status status--acq" x="302" y="157">acquired</text>
-              <text class="status status--skip" x="302" y="157">skipped — lock held</text>
-            </g>
-
-            <g class="node node--lock is-held" style="--i:3">
-              <rect class="lock-glow" x="145" y="214" width="190" height="54" rx="10"/>
-              <rect class="box" x="145" y="214" width="190" height="54" rx="10"/>
-              <g class="glyph" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="160" y="236" width="14" height="11" rx="2.5"/>
-                <path d="M163 236v-3.5a4 4 0 0 1 8 0V236"/>
-              </g>
-              <text class="title title--mono" x="188" y="237">pg_advisory_lock</text>
-              <text class="mono" x="188" y="256">lock(4711)</text>
-            </g>
-
-            <g class="node node--db is-glow" data-db="1" style="--i:4">
-              <path class="box" d="M60 327v34a44 9 0 0 0 88 0v-34"/>
-              <ellipse class="box" cx="104" cy="327" rx="44" ry="9"/>
-              <text class="title" x="104" y="355" text-anchor="middle">db-1</text>
-            </g>
-
-            <g class="node node--db is-glow" data-db="2" style="--i:5">
-              <path class="box" d="M332 327v34a44 9 0 0 0 88 0v-34"/>
-              <ellipse class="box" cx="376" cy="327" rx="44" ry="9"/>
-              <text class="title" x="376" y="355" text-anchor="middle">db-2</text>
-            </g>
-          </svg>
-          <p class="diagram-log" aria-hidden="true">pod-a › pg_try_advisory_lock(4711) → true</p>
-          <figcaption id="diagram-caption" class="diagram-caption">
-            A cron tick wakes two pods. Both try <code>pg_try_advisory_lock</code>; one wins and runs the job across two databases, the other skips.
-          </figcaption>
-        </figure>
+        <!-- Signature element: particle brain. Owned by css/components/brain.css + js/animations/brain.js -->
+        <div class="hero__brain" data-brain aria-hidden="true"></div>
       </div>
     </section>
 
@@ -160,23 +91,102 @@
       </div>
     </section>
 
-    <!-- 3. Selected work -->
-    <section class="section work" id="work" aria-labelledby="work-title">
+    <!-- 3. Selected work — Apple-style scroll stories.
+         Layout/scroll behaviour: css/components/story.css + js/animations/story.js -->
+    <section class="section section--dark work" id="work" aria-labelledby="work-title">
       <div class="container">
         <header class="section__head">
-          <p class="eyebrow">Selected work</p>
-          <h2 class="section__title" id="work-title">Systems that stay correct when it matters.</h2>
+          <p class="eyebrow eyebrow--on-navy">Selected work</p>
+          <h2 class="section__title" id="work-title" data-reveal-words>Systems that stay correct when it matters.</h2>
         </header>
+      </div>
 
-        <div class="cards">
-          <!-- TODO: owner to confirm wording is OK to say publicly -->
-          <article class="card reveal" id="project-nexxen" aria-labelledby="project-nexxen-title">
-            <p class="card__meta">Nexxen · Ad-tech platform · 2025–2026</p>
-            <h3 class="card__title" id="project-nexxen-title">Coordinated jobs across pods &amp; databases</h3>
-            <dl class="card__facts">
-              <div>
-                <dt>Problem</dt>
-                <dd>A scheduled job had to coordinate work across two databases while running on two pods, without the pods stepping on each other. A key compliance workflow was handled fully by hand.</dd>
+      <!-- TODO: owner to confirm Nexxen wording is OK to say publicly -->
+      <article class="story" id="project-nexxen" aria-labelledby="project-nexxen-title" data-story>
+        <div class="story__sticky">
+          <div class="story__stage">
+            <figure class="lock-diagram diagram-panel" id="systems-diagram" aria-labelledby="diagram-caption">
+              <svg class="diagram" viewBox="0 0 480 384" role="img" aria-labelledby="diagram-title diagram-caption" focusable="false">
+                <title id="diagram-title">Cron-driven service: two pods race for a PostgreSQL advisory lock, the winner works across two databases</title>
+
+                <g class="links" fill="none">
+                  <path class="link is-hot" data-link="a-lock" pathLength="100" style="--d:520ms" d="M104 172C104 196 190 190 190 214"/>
+                  <path class="link" data-link="b-lock" pathLength="100" style="--d:560ms" d="M376 172C376 196 290 190 290 214"/>
+                  <path class="link" pathLength="100" style="--d:180ms" d="M215 56C215 84 104 80 104 112"/>
+                  <path class="link" pathLength="100" style="--d:220ms" d="M265 56C265 84 376 80 376 112"/>
+                  <path class="link is-hot" data-link="db" pathLength="100" style="--d:800ms" d="M190 268C190 296 104 290 104 318"/>
+                  <path class="link is-hot" data-link="db" pathLength="100" style="--d:840ms" d="M290 268C290 296 376 290 376 318"/>
+                </g>
+
+                <g class="packets" aria-hidden="true" fill="none">
+                  <path class="pkt pkt--tick" pathLength="100" d="M215 56C215 84 104 80 104 112"/>
+                  <path class="pkt pkt--tick" pathLength="100" d="M265 56C265 84 376 80 376 112"/>
+                  <path class="pkt pkt--race" pathLength="100" d="M104 172C104 196 190 190 190 214"/>
+                  <path class="pkt pkt--race" pathLength="100" d="M376 172C376 196 290 190 290 214"/>
+                  <path class="pkt pkt--work" pathLength="100" d="M190 268C190 296 104 290 104 318"/>
+                  <path class="pkt pkt--work" pathLength="100" d="M290 268C290 296 376 290 376 318"/>
+                </g>
+
+                <g class="node node--cron" style="--i:0">
+                  <rect class="cron-pulse" x="180" y="14" width="120" height="42" rx="10"/>
+                  <rect class="box" x="180" y="14" width="120" height="42" rx="10"/>
+                  <g class="glyph" fill="none" stroke-linecap="round">
+                    <circle cx="201" cy="35" r="6.5"/>
+                    <path d="M201 31.5V35l2.5 1.5"/>
+                  </g>
+                  <text class="mono" x="215" y="39">cron · */5</text>
+                </g>
+
+                <g class="node node--pod is-winner" data-pod="a" style="--i:1">
+                  <rect class="box" x="16" y="112" width="176" height="60" rx="10"/>
+                  <text class="title" x="30" y="137">pod-a</text>
+                  <text class="status status--acq" x="30" y="157">acquired</text>
+                  <text class="status status--skip" x="30" y="157">skipped — lock held</text>
+                </g>
+
+                <g class="node node--pod is-loser" data-pod="b" style="--i:2">
+                  <rect class="box" x="288" y="112" width="176" height="60" rx="10"/>
+                  <text class="title" x="302" y="137">pod-b</text>
+                  <text class="status status--acq" x="302" y="157">acquired</text>
+                  <text class="status status--skip" x="302" y="157">skipped — lock held</text>
+                </g>
+
+                <g class="node node--lock is-held" style="--i:3">
+                  <rect class="lock-glow" x="145" y="214" width="190" height="54" rx="10"/>
+                  <rect class="box" x="145" y="214" width="190" height="54" rx="10"/>
+                  <g class="glyph" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="160" y="236" width="14" height="11" rx="2.5"/>
+                    <path d="M163 236v-3.5a4 4 0 0 1 8 0V236"/>
+                  </g>
+                  <text class="title title--mono" x="188" y="237">pg_advisory_lock</text>
+                  <text class="mono" x="188" y="256">lock(4711)</text>
+                </g>
+
+                <g class="node node--db is-glow" data-db="1" style="--i:4">
+                  <path class="box" d="M60 327v34a44 9 0 0 0 88 0v-34"/>
+                  <ellipse class="box" cx="104" cy="327" rx="44" ry="9"/>
+                  <text class="title" x="104" y="355" text-anchor="middle">db-1</text>
+                </g>
+
+                <g class="node node--db is-glow" data-db="2" style="--i:5">
+                  <path class="box" d="M332 327v34a44 9 0 0 0 88 0v-34"/>
+                  <ellipse class="box" cx="376" cy="327" rx="44" ry="9"/>
+                  <text class="title" x="376" y="355" text-anchor="middle">db-2</text>
+                </g>
+              </svg>
+              <p class="diagram-log" aria-hidden="true">pod-a › pg_try_advisory_lock(4711) → true</p>
+              <figcaption id="diagram-caption" class="diagram-caption">
+                A cron tick wakes two pods. Both try <code>pg_try_advisory_lock</code>; one wins and runs the job across two databases, the other skips.
+              </figcaption>
+            </figure>
+          </div>
+          <div class="story__text card">
+                <p class="card__meta">Nexxen · Ad-tech platform · 2025–2026</p>
+                <h3 class="card__title" id="project-nexxen-title">Coordinated jobs across pods &amp; databases</h3>
+                <dl class="card__facts">
+                  <div>
+                    <dt>Problem</dt>
+                    <dd>A scheduled job had to coordinate work across two databases while running on two pods, without the pods stepping on each other. A key compliance workflow was handled fully by hand.</dd>
               </div>
               <div>
                 <dt>My part</dt>
@@ -190,15 +200,27 @@
             <ul class="tags" aria-label="Stack">
               <li>TypeScript</li><li>NestJS</li><li>PostgreSQL</li><li>Kafka</li><li>Angular</li><li>Playwright</li>
             </ul>
-          </article>
+          </div>
+        </div>
+      </article>
 
-          <article class="card reveal" id="project-rag" aria-labelledby="project-rag-title">
-            <p class="card__meta">Personal project · Open source</p>
-            <h3 class="card__title" id="project-rag-title">Cited RAG with Evals</h3>
-            <dl class="card__facts">
-              <div>
-                <dt>Problem</dt>
-                <dd>Answers about Swiss employment law are only useful if every claim can be traced back to the source text.</dd>
+      <article class="story" id="project-rag" aria-labelledby="project-rag-title" data-story>
+        <div class="story__sticky">
+          <div class="story__stage">
+            <!-- RAG pipeline animation: owned by css/components/rag-pipeline.css + js/animations/rag-pipeline.js -->
+            <figure class="rag-pipeline diagram-panel" id="rag-pipeline" aria-labelledby="rag-caption">
+              <figcaption id="rag-caption" class="diagram-caption">
+                A question passes gate 1 (similarity ≥ 0.35), pgvector returns the top 5 passages, a local LLM answers with quotes, and every quote is checked verbatim against its passage — or the system refuses.
+              </figcaption>
+            </figure>
+          </div>
+          <div class="story__text card">
+                <p class="card__meta">Personal project · Open source</p>
+                <h3 class="card__title" id="project-rag-title">Cited RAG with Evals</h3>
+                <dl class="card__facts">
+                  <div>
+                    <dt>Problem</dt>
+                    <dd>Answers about Swiss employment law are only useful if every claim can be traced back to the source text.</dd>
               </div>
               <div>
                 <dt>My part</dt>
@@ -213,9 +235,9 @@
               <li>TypeScript</li><li>NestJS</li><li>pgvector</li><li>Ollama</li><li>Vitest</li><li>GitHub Actions</li>
             </ul>
             <a class="card__link" href="https://github.com/OmriNiri/cited-Rag-With-Evals" rel="noopener">View repository <span aria-hidden="true">↗</span></a>
-          </article>
+          </div>
         </div>
-      </div>
+      </article>
     </section>
 
     <!-- 4. Skills -->
@@ -223,7 +245,7 @@
       <div class="container">
         <header class="section__head">
           <p class="eyebrow">Skills</p>
-          <h2 class="section__title" id="skills-title">Tools I use every day.</h2>
+          <h2 class="section__title" id="skills-title" data-reveal-words>Tools I use every day.</h2>
         </header>
         <dl class="skill-groups reveal">
           <div><dt>Backend</dt><dd>TypeScript, NestJS, Node.js, Java, TypeORM, REST API design</dd></div>
@@ -241,7 +263,7 @@
       <div class="container">
         <header class="section__head">
           <p class="eyebrow">Background</p>
-          <h2 class="section__title" id="background-title">Where I've been.</h2>
+          <h2 class="section__title" id="background-title" data-reveal-words>Where I've been.</h2>
         </header>
         <ol class="timeline">
           <li class="timeline__item reveal">
@@ -275,7 +297,7 @@
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="container contact__inner">
         <p class="eyebrow eyebrow--on-navy">Contact</p>
-        <h2 class="contact__title" id="contact-title">Let's build something <em>reliable.</em></h2>
+        <h2 class="contact__title" id="contact-title" data-sheen>Let's build something <em>reliable.</em></h2>
         <p class="contact__text">Open to full-stack roles in the Zürich area.</p>
         <ul class="contact__links">
           <li><a class="btn btn--accent" href="mailto:omrin23@gmail.com">omrin23@gmail.com</a></li>
