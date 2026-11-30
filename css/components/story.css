@@ -1,1 +1,95 @@
-/* story — see js/animations. Colors from css/tokens.css only. */
+/* story — Apple-style scroll scenes on the navy band.
+   Colors from css/tokens.css only.
+   Base (no JS / mobile / reduced motion): stage, then text, fully visible.
+   Enhanced (.story--scroll, set by js/animations/story.js): a tall track with a
+   pinned sticky frame. JS writes only --p (0..1) plus eased phase vars
+   --pre / --move / --enter on the article; every visual mapping is calc() here. */
+
+.story {
+  --story-length: 260vh;
+  position: relative;
+  margin-top: var(--space-24);
+}
+.story__sticky {
+  display: grid;
+  gap: var(--space-8);
+  max-width: calc(var(--page-max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.story__stage { position: relative; min-width: 0; }
+.story__text { min-width: 0; }
+
+@media (min-width: 64em) {
+  /* Side by side, no scroll track. */
+  .story { margin-top: var(--space-32); }
+  .story__sticky {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: var(--space-12);
+    align-items: center;
+  }
+}
+
+/* ---------- Enhanced scroll story ---------- */
+@media (min-width: 64em) and (prefers-reduced-motion: no-preference) {
+  .story--scroll {
+    --p: 0; --pre: 0; --move: 0; --enter: 0;
+    height: var(--story-length);
+    margin-top: var(--space-16);
+  }
+  .story--scroll .story__sticky {
+    position: sticky;
+    top: var(--header-h);
+    height: calc(100vh - var(--header-h));
+    height: calc(100dvh - var(--header-h));
+    align-items: center;
+  }
+  /* Soft glow behind the stage; follows it left and fades in as it grows. */
+  .story--scroll .story__sticky::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 45% 55% at calc(30% + 20% * (1 - var(--move))) 50%,
+                var(--bloom-glow), transparent 70%);
+    opacity: calc(0.35 + 0.35 * var(--pre));
+    pointer-events: none;
+  }
+
+  .story--scroll .story__stage {
+    /* Starts centered in the container (offset = half of right column + gap),
+       glides to the left column. Scale: 1.12 -> 1 (pre), then -> 0.9 (move). */
+    transform:
+      translate3d(calc((1 - var(--move)) * (45.45% + var(--space-6))), 0, 0)
+      scale(calc(1.12 - 0.12 * var(--pre) - 0.1 * var(--move)));
+    transform-origin: 50% 50%;
+  }
+  .story--scroll .story__text {
+    opacity: calc(var(--enter) * 1.4);
+    transform: translate3d(calc((1 - var(--enter)) * 14%), 0, 0);
+    max-height: 100%;
+    overflow: hidden;
+  }
+  .story--scroll:not(.is-active):not(.is-past) .story__text { visibility: hidden; }
+  .story--scroll.is-active .story__stage,
+  .story--scroll.is-active .story__text { will-change: transform, opacity; }
+
+  /* Children staggered by progress (--i = order), not timers. */
+  .story--scroll .story__text > * {
+    --e: clamp(0, calc(var(--enter) * 2.2 - var(--i, 0) * 0.16), 1);
+    opacity: var(--e);
+    transform: translate3d(0, calc((1 - var(--e)) * 1.25rem), 0);
+  }
+  .story--scroll .card__meta { --i: 0; }
+  .story--scroll .card__title { --i: 1; }
+  .story--scroll .card__facts { opacity: 1; transform: none; }
+  .story--scroll .card__facts > div {
+    --e: clamp(0, calc(var(--enter) * 2.2 - (var(--k) + 2) * 0.16), 1);
+    opacity: var(--e);
+    transform: translate3d(0, calc((1 - var(--e)) * 1.25rem), 0);
+  }
+  .story--scroll .card__facts > div:nth-child(1) { --k: 0; }
+  .story--scroll .card__facts > div:nth-child(2) { --k: 1; }
+  .story--scroll .card__facts > div:nth-child(3) { --k: 2; }
+  .story--scroll .tags { --i: 5; }
+  .story--scroll .card__link { --i: 6; }
+}
