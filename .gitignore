@@ -15,3 +15,6 @@ node_modules/
 
 # Claude Code local state
 .claude/
+
+# Scratch file written by npm run cv
+.web-build.html
