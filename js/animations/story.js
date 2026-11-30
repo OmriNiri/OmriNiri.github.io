@@ -12,8 +12,8 @@ const CONFIG = Object.freeze({
   // own phase; the track length is computed from their sum.
   screens: {
     big: 0.7,        // 1. diagram plays big and centered
-    transition: 1.4, // 2. diagram glides aside while the text card slides in  ← tune this
-    hold: 1.4,       // 3. diagram + text side by side before the next section
+    transition: 1.3, // 2. diagram glides aside while the text card slides in  ← tune this
+    hold: 1.1,       // 3. diagram + text side by side before the next section
   },
   textLag: 0.08,     // text starts this share of the transition after the glide begins
 });
