@@ -2,9 +2,12 @@
    Colors from css/tokens.css only. All of it needs JS + motion allowed
    (the JS bails out under reduced motion), so plain text is the fallback. */
 
-/* Word-by-word reveal: --w (0..1) per word, set from scroll. */
+/* Word-by-word reveal: --w (0..1) per word, set from scroll.
+   --reveal-floor keeps the dimmest state ≥ 3:1 (WCAG large text) on both
+   cream (3.1:1) and navy (4.7:1) — don't lower it below 0.5. */
+.is-split { --reveal-floor: 0.5; }
 .is-split .w {
-  opacity: calc(0.2 + 0.8 * var(--w, 1));
+  opacity: calc(var(--reveal-floor) + (1 - var(--reveal-floor)) * var(--w, 1));
 }
 
 /* Live parallax/lift variables (written by JS, translate is its own property so
