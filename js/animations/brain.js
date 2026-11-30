@@ -5,12 +5,12 @@ import { tokenRgb } from '../lib/tokens.js';
 
 const CONFIG = Object.freeze({
   maxDpr: 2,
-  countMax: 2200,          // particles on a large canvas
+  countMax: 3000,          // particles on a large canvas
   countMin: 900,           // particles on small canvases
-  countPerPx: 0.0061,      // particles per CSS px² of canvas (clamped to min/max)
+  countPerPx: 0.009,       // particles per CSS px² of canvas (clamped to min/max)
   sizeMin: 1.0,            // particle size range in CSS px (before depth scaling)
-  sizeMax: 2.1,
-  interiorShare: 0.07,     // fraction of hemisphere points placed inside the volume
+  sizeMax: 2.3,
+  interiorShare: 0.04,     // fraction of hemisphere points placed inside the volume
   cerebellumShare: 0.11,
   stemShare: 0.05,
   startDelay: 800,         // ms of pure sphere before morphing
@@ -24,9 +24,9 @@ const CONFIG = Object.freeze({
   breathe: 0.018,          // breathing scale amplitude
   breatheSpeed: 1.1,       // rad/s
   fov: 3.6,                // camera distance in model units (perspective strength)
-  viewScale: 0.42,         // model unit -> share of min(canvas w, h)
+  viewScale: 0.46,         // model unit -> share of min(canvas w, h)
   mix: { cream: 0.75, rose: 0.15 }, // color shares; the rest is blue (--on-navy / --accent-on-dark / --focus)
-  depthAlpha: [0.28, 0.46, 0.7, 0.95], // alpha per depth level, back -> front
+  depthAlpha: [0.34, 0.55, 0.8, 1], // alpha per depth level, back -> front
   depthSize: [0.6, 0.8, 1, 1.25],     // size multiplier per depth level
   sparkEvery: 260,         // ms between synapse twinkles
   sparkDecay: 1.6,         // twinkle fade rate (1/s)

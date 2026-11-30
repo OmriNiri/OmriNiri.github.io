@@ -18,7 +18,7 @@
   width: 70rem;
   height: 70rem;
   background:
-    radial-gradient(circle at 38% 52%, var(--accent-wash), transparent 32%),
+    radial-gradient(circle at 38% 52%, color-mix(in srgb, var(--accent-wash) 45%, transparent), transparent 30%),
     radial-gradient(circle at 60% 40%, var(--bloom-glow), var(--bloom-deep) 35%, transparent 65%);
   pointer-events: none;
 }
