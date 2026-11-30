@@ -1,4 +1,4 @@
-// Hero systems diagram: cron tick -> pods race for a Postgres advisory lock
+// Advisory-lock diagram: cron tick -> pods race for a Postgres advisory lock
 // -> the winner works across two DBs. The SVG in index.html is the complete
 // static state; this module only layers the loop on top (class toggles, CSS does the motion).
 const STEPS = [
@@ -10,8 +10,9 @@ const STEPS = [
 ];
 const LOCK = 'pg_try_advisory_lock(4711)';
 
-export function initDiagram({ reducedMotion }) {
-  const fig = document.getElementById('systems-diagram');
+import { reducedMotion } from '../lib/motion.js';
+
+export function initLockDiagram(fig = document.getElementById('systems-diagram')) {
   const log = fig && fig.querySelector('.diagram-log');
   if (!fig || !log || !('IntersectionObserver' in window)) return;
 
