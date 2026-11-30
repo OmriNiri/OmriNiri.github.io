@@ -1,1 +1,9 @@
-/* brain — see js/animations. Colors from css/tokens.css only. */
+/* Hero particle brain — canvas is created by js/animations/brain.js. Colors: tokens only. */
+.hero__brain canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  will-change: transform;
+}
