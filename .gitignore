@@ -1,0 +1,17 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Private originals — never publish (contain phone number / street address)
+/cv/
+
+# Local tooling output
+node_modules/
+.lighthouse/
+*.report.html
+*.report.json
+
+# Claude Code local state
+.claude/
