@@ -36,6 +36,7 @@ const CONFIG = Object.freeze({
   parallax: 70,            // px the canvas rises while scrolling out
 });
 
+const MIN_HEIGHT_CHANGE = 120; // px; height-only resizes below this are ignored (mobile toolbars)
 const LEVELS = CONFIG.depthAlpha.length;
 const STATIC = 1e9; // time value meaning "finished brain, resting pose"
 const SPARK = 3 * LEVELS; // extra bucket for twinkling particles
@@ -127,10 +128,20 @@ export function initBrain() {
   const ss = new Float32Array(MAX);
   const sb = new Uint8Array(MAX);
 
-  const fills = ['--on-navy', '--accent-on-dark', '--focus'].map((t) => {
-    const c = tokenRgb(t);
-    return `rgb(${c[0]} ${c[1]} ${c[2]})`;
-  });
+  // Colors are resolved lazily: if styles have not applied yet (Safari can run module
+  // scripts before CSS is ready) a token resolves to null and nothing is drawn or shown.
+  const COLOR_TOKENS = ['--on-navy', '--accent-on-dark', '--focus'];
+  let fills = null;
+
+  function resolveColors() {
+    if (fills) return true;
+    const rgb = COLOR_TOKENS.map(tokenRgb);
+    if (rgb.some((c) => !c)) return false;
+    fills = rgb.map((c) => `rgb(${c[0]}, ${c[1]}, ${c[2]})`);
+    canvas.classList.add('is-ready'); // CSS fades the canvas in
+    if (reducedMotion.matches) drawStatic();
+    return true;
+  }
 
   let n = 0, w = 0, h = 0, dpr = 1, unit = 1;
 
@@ -180,11 +191,12 @@ export function initBrain() {
   let scrollOut = 0;
   const finePointer = window.matchMedia('(pointer: fine)');
 
-  window.addEventListener('pointermove', (e) => {
+  const onPointer = (e) => {
     if (!finePointer.matches) return;
     aimX = (e.clientX / window.innerWidth) * 2 - 1;
     aimY = (e.clientY / window.innerHeight) * 2 - 1;
-  }, { passive: true });
+  };
+  window.addEventListener('PointerEvent' in window ? 'pointermove' : 'mousemove', onPointer, { passive: true });
 
   onScrollFrame(() => {
     if (reducedMotion.matches) { scrollOut = 0; canvas.style.transform = ''; return; }
@@ -195,6 +207,7 @@ export function initBrain() {
 
   /* ---------- render ---------- */
   function render(time, yawTilt, pitchTilt, out) {
+    if (!fills && !resolveColors()) return; // never draw before colors are valid
     const spin = time * 0.001;
     const still = time >= STATIC;
     const mt = clamp((time - CONFIG.startDelay) / CONFIG.morphDuration);
@@ -250,12 +263,16 @@ export function initBrain() {
 
   function resize() {
     const r = host.getBoundingClientRect();
-    w = Math.max(1, Math.round(r.width)); h = Math.max(1, Math.round(r.height));
+    const nw = Math.max(1, Math.round(r.width)), nh = Math.max(1, Math.round(r.height));
+    // iOS address bar show/hide changes only the height by a few dozen px: don't rebuild for that
+    if (n && nw === w && Math.abs(nh - h) < MIN_HEIGHT_CHANGE) return;
+    w = nw; h = nh;
     dpr = Math.min(window.devicePixelRatio || 1, CONFIG.maxDpr);
-    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    canvas.width = Math.max(1, Math.round(w * dpr)); canvas.height = Math.max(1, Math.round(h * dpr));
     unit = Math.min(w, h) * CONFIG.viewScale;
     const count = Math.round(clamp(w * h * CONFIG.countPerPx, CONFIG.countMin, CONFIG.countMax));
     if (count !== n) build(count);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); // resizing the canvas resets the transform
     if (reducedMotion.matches) drawStatic();
   }
 
@@ -276,6 +293,13 @@ export function initBrain() {
 
   new ResizeObserver(resize).observe(host);
   resize();
+  // Re-resolve colors once styles are surely applied (load / fonts), if init was too early.
+  if (!resolveColors()) {
+    const retry = () => { resolveColors(); };
+    if (document.readyState === 'complete') queueMicrotask(retry);
+    else window.addEventListener('load', retry, { once: true });
+    document.fonts?.ready?.then(retry);
+  }
   if (reducedMotion.matches) drawStatic(); else loop.start();
   reducedMotion.addEventListener('change', () => {
     if (reducedMotion.matches) { loop.stop(); canvas.style.transform = ''; drawStatic(); }
