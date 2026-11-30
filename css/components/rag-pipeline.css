@@ -68,3 +68,11 @@
 @media (prefers-reduced-motion: reduce) {
   .rag-pipeline.is-live .rp-pkt { animation: none; }
 }
+
+/* Inside a pinned story the tall pipeline must fit the viewport. */
+.story--scroll .rag-pipeline .diagram {
+  width: auto;
+  max-width: 100%;
+  max-height: calc(100vh - var(--header-h) - 11rem);
+  margin-inline: auto;
+}
