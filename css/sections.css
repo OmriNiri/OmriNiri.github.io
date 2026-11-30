@@ -57,10 +57,40 @@
 }
 .hero__links .link-quiet { color: var(--on-navy); }
 
+
+/* ==========================================================================
+   Diagram primitives — shared by every project animation
+   ========================================================================== */
+.diagram-panel {
+  width: 100%;
+  max-width: 560px;
+  margin: 0;
+  padding: var(--space-4);
+  background: color-mix(in srgb, var(--navy-900) 55%, transparent);
+  border: 1px solid var(--navy-line);
+  border-radius: var(--radius-lg);
+}
+@media (min-width: 48em) { .diagram-panel { padding: var(--space-6); } }
+
+.diagram { display: block; width: 100%; height: auto; overflow: visible; }
+
+.diagram-log {
+  margin: var(--space-3) 0 0;
+  height: 1.5em;
+  font: var(--text-xs)/1.5 var(--font-mono);
+  color: var(--on-navy-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .diagram-caption {
+  margin-top: var(--space-3);
   font-size: var(--text-sm);
+  line-height: var(--leading-body);
   color: var(--on-navy-muted);
 }
+.diagram-caption code { font-family: var(--font-mono); font-size: 0.92em; color: var(--on-navy); }
 
 /* ==========================================================================
    Sections
@@ -175,6 +205,20 @@
 }
 .timeline__org { color: var(--accent); font-weight: 500; }
 .timeline__desc { margin-top: var(--space-2); max-width: 40rem; color: var(--ink-muted); }
+
+/* Dark sections (work) — navy "theater" so animations glow */
+.section--dark { background: var(--navy-950); color: var(--on-navy); }
+.section--dark .card {
+  background: var(--navy-900);
+  border-color: var(--navy-line);
+  box-shadow: none;
+}
+.section--dark .card__meta,
+.section--dark .card__facts dd { color: var(--on-navy-muted); }
+.section--dark .card__facts dt,
+.section--dark .card__link { color: var(--accent-on-dark); }
+.section--dark .card__link:hover { color: var(--on-navy); }
+.section--dark .tags li { border-color: var(--navy-line); color: var(--on-navy); }
 
 /* Contact — navy band */
 .contact { background: var(--navy-950); color: var(--on-navy); }
