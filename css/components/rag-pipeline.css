@@ -9,7 +9,6 @@
 .rag-pipeline .diagram .rp-title { font-family: var(--font-body); font-size: 14px; font-weight: 500; fill: var(--on-navy); }
 .rag-pipeline .diagram .rp-sm { font-size: 10.5px; }
 .rag-pipeline .diagram .rp-reason { font-size: 10px; }
-.rag-pipeline .diagram .rp-top { fill: var(--accent-on-dark); }
 .rag-pipeline .rp-glow { fill: var(--accent-on-dark); opacity: 0; transition: opacity var(--dur-base) var(--ease-out); }
 .rag-pipeline .rp-qchip { fill: none; stroke: var(--on-navy-muted); stroke-width: 1; transition: stroke var(--dur-base) var(--ease-out); }
 .rag-pipeline .rp-tick { stroke: var(--accent-on-dark); stroke-width: 1.5; }
@@ -19,6 +18,7 @@
 .rag-pipeline .rp-chips.is-on .rp-box { stroke: var(--accent-on-dark); }
 .rag-pipeline .rp-node.is-on .rp-title { fill: var(--accent-on-dark); }
 .rag-pipeline .rp-node.is-on text:not(.rp-title) { fill: var(--on-navy); }
+.rag-pipeline .rp-node.is-on text.rp-top { fill: var(--accent-on-dark); }
 .rag-pipeline .rp-node--ans.is-on .rp-glow { opacity: 0.12; }
 .rag-pipeline .rp-match.is-on .rp-qchip { stroke: var(--accent-on-dark); }
 
