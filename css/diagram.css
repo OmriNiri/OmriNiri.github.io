@@ -60,7 +60,6 @@
 
 .is-held .box { stroke: var(--blush); }
 .is-held .lock-glow { opacity: 0.12; }
-.is-held .title, .is-held .glyph { fill: none; }
 .is-held .title { fill: var(--blush); }
 .is-held .glyph { stroke: var(--blush); }
 .is-held .mono { fill: var(--on-navy); }
