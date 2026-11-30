@@ -264,10 +264,17 @@
   gap: var(--space-3) var(--space-6);
   margin-top: var(--space-8);
 }
+@media (max-width: 47.99em) {
+  /* Mobile: email + CV buttons stack full-width; GitHub / LinkedIn share a row. */
+  .contact__links { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+  .contact__links li:nth-child(-n+2) { grid-column: 1 / -1; }
+  .contact__links .btn { width: 100%; justify-content: center; }
+  .contact__links .link-quiet { width: 100%; justify-content: center; }
+}
 
 /* Footer */
 .site-footer {
-  padding-block: var(--space-8);
+  padding-block: var(--space-8) calc(var(--space-8) + env(safe-area-inset-bottom));
   background: var(--navy-950);
   border-top: 1px solid var(--navy-line);
   color: var(--on-navy-muted);
