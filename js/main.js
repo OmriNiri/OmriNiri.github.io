@@ -17,6 +17,14 @@ function initHeader() {
   window.addEventListener('scroll', update, { passive: true });
 }
 
+// Generic scroll reveals. CONFIG: direction per selector, stagger between
+// siblings that reveal together, and per-child stagger for cascades.
+const REVEAL = Object.freeze({
+  left: '.timeline__item',    // slide in from the left
+  cascade: '.skill-groups',   // children rise one after another (CSS: 80ms per --i)
+  stepMs: 90,                 // delay between elements revealed in the same batch
+});
+
 function initReveals() {
   const items = document.querySelectorAll('.reveal');
   if (!items.length) return;
@@ -24,12 +32,22 @@ function initReveals() {
     items.forEach((el) => el.classList.add('is-visible'));
     return;
   }
+  items.forEach((el) => {
+    if (el.matches(REVEAL.left)) el.dataset.reveal = 'left';
+    else if (el.matches(REVEAL.cascade)) {
+      el.dataset.reveal = 'cascade';
+      [...el.children].forEach((c, i) => c.style.setProperty('--i', i));
+    }
+  });
   const io = new IntersectionObserver(
     (entries) => {
+      let n = 0;
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
-        entry.target.classList.add('is-visible');
-        io.unobserve(entry.target);
+        const el = entry.target;
+        if (el.dataset.reveal !== 'cascade') el.style.transitionDelay = `${n++ * REVEAL.stepMs}ms`;
+        el.classList.add('is-visible');
+        io.unobserve(el);
       }
     },
     { rootMargin: '0px 0px -10% 0px', threshold: 0.1 },
