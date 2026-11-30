@@ -1,0 +1,115 @@
+/* ==========================================================================
+   Omri Niri — portfolio
+   1. Fonts  2. Tokens (the only place colors are defined)
+   ========================================================================== */
+
+/* 1. Fonts — self-hosted, ITF Free Font License (assets/fonts/LICENSE-FFL.txt) */
+@font-face {
+  font-family: "Zodiak";
+  src: url("../assets/fonts/zodiak-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Zodiak";
+  src: url("../assets/fonts/zodiak-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("../assets/fonts/satoshi-variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 2. Tokens */
+:root {
+  /* Navy — idleFinance / checkly */
+  --navy-950: #041734;
+  --navy-900: #17202e;
+  --navy-800: #202a3e;
+  --navy-line: rgb(242 240 235 / 0.12);
+  --bloom-deep: rgb(8 33 143 / 0.55);
+  --bloom-glow: rgb(41 138 203 / 0.28);
+
+  /* Cream — superHuman parchment / eventLabs eggshell */
+  --cream-100: #f2f0eb;
+  --cream-50: #fdfcfc;
+  --cream-line: #dedad1;
+
+  /* Accent — impossibleFoods burgundy (blush on navy) */
+  --burgundy-700: #4f0423;
+  --burgundy-600: #7a1236;
+  --blush: #ffc7c6;
+
+  /* Text roles (all ≥ 4.5:1 on their surface) */
+  --ink: #17202e;             /* 14.4:1 on cream-100 */
+  --ink-muted: #545b68;       /* 6.0:1 on cream-100 */
+  --on-navy: #f2f0eb;         /* 15.7:1 on navy-950 */
+  --on-navy-muted: #a3adbf;   /* 7.9:1 on navy-950 */
+  --focus: #298acb;
+
+  /* Surface helpers */
+  --header-bg-dark: rgb(4 23 52 / 0.72);
+  --header-bg-light: rgb(242 240 235 / 0.78);
+  --scrim: rgb(4 23 52 / 0.55);
+  --shadow-whisper: 0 1px 2px rgb(23 32 46 / 0.04), 0 8px 24px rgb(23 32 46 / 0.06);
+  --shadow-float: 0 24px 70px rgb(4 23 52 / 0.45);
+
+  /* Type */
+  --font-display: "Zodiak", ui-serif, Georgia, "Times New Roman", serif;
+  --font-body: "Satoshi", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  --text-xs: 0.75rem;                               /* 12 — eyebrows, kbd */
+  --text-sm: 0.875rem;                              /* 14 */
+  --text-base: 1rem;                                /* 16 */
+  --text-lg: 1.125rem;                              /* 18 — intro */
+  --text-xl: 1.5rem;                                /* 24 — card titles */
+  --text-2xl: clamp(2rem, 1.4rem + 2.4vw, 3rem);    /* 32→48 — section headings */
+  --text-hero: clamp(3rem, 1.6rem + 6.4vw, 6.5rem); /* 48→104 — name */
+
+  --leading-tight: 1;
+  --leading-snug: 1.2;
+  --leading-body: 1.6;
+  --tracking-display: -0.025em;
+  --tracking-body: 0.01em;
+  --tracking-eyebrow: 0.14em;
+
+  /* Spacing — 4px base */
+  --space-1: 0.25rem;  /* 4 */
+  --space-2: 0.5rem;   /* 8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-6: 1.5rem;   /* 24 */
+  --space-8: 2rem;     /* 32 */
+  --space-12: 3rem;    /* 48 */
+  --space-16: 4rem;    /* 64 */
+  --space-24: 6rem;    /* 96 */
+  --space-32: 8rem;    /* 128 */
+
+  /* Layout */
+  --page-max: 1200px;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --header-h: 4rem;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Motion — monopo */
+  --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
+  --dur-fast: 0.2s;
+  --dur-base: 0.4s;
+  --dur-slow: 0.8s;
+
+  color-scheme: light;
+}
