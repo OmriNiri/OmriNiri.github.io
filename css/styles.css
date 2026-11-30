@@ -247,7 +247,7 @@ code, kbd {
   z-index: 50;
   height: var(--header-h);
   color: var(--on-navy);
-  background: transparent;
+  background: var(--navy-950); /* solid at top: matches hero, guarantees text contrast */
   border-bottom: 1px solid transparent;
   transition: background-color var(--dur-base) var(--ease-out),
               border-color var(--dur-base) var(--ease-out);
