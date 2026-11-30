@@ -17,7 +17,9 @@
   inset: -20% -10% auto auto;
   width: 70rem;
   height: 70rem;
-  background: radial-gradient(circle at 60% 40%, var(--bloom-glow), var(--bloom-deep) 35%, transparent 65%);
+  background:
+    radial-gradient(circle at 38% 52%, var(--accent-wash), transparent 32%),
+    radial-gradient(circle at 60% 40%, var(--bloom-glow), var(--bloom-deep) 35%, transparent 65%);
   pointer-events: none;
 }
 
@@ -28,7 +30,31 @@
   align-items: center;
 }
 @media (min-width: 64em) {
-  .hero__grid { grid-template-columns: 1.1fr 1fr; }
+  .hero__grid { grid-template-columns: 1fr 1fr; }
+}
+
+.hero__text { position: relative; z-index: 1; }
+
+/* Brain: decorative backdrop on small screens, right column on desktop. */
+.hero__brain {
+  position: absolute;
+  top: calc(var(--header-h) + var(--space-4));
+  right: -30%;
+  width: min(34rem, 130vw);
+  aspect-ratio: 1;
+  opacity: 0.35;
+  pointer-events: none;
+}
+@media (min-width: 64em) {
+  .hero__brain {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: min(40rem, 100%);
+    justify-self: end;
+    margin-right: calc(var(--space-12) * -1);
+    opacity: 1;
+  }
 }
 
 .hero__name {
