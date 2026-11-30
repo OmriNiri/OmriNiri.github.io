@@ -2,6 +2,10 @@
 import { reducedMotion } from './lib/motion.js';
 import { initSearch } from './features/search.js';
 import { initLockDiagram } from './animations/lock-diagram.js';
+import { initRagPipeline } from './animations/rag-pipeline.js';
+import { initBrain } from './animations/brain.js';
+import { initStories } from './animations/story.js';
+import { initTextEffects } from './animations/text-effects.js';
 
 document.documentElement.classList.add('js');
 
@@ -43,3 +47,7 @@ initReveals();
 initYear();
 initSearch();
 initLockDiagram();
+initRagPipeline();
+initBrain();
+initStories();
+initTextEffects();
