@@ -1,1 +1,70 @@
-/* rag-pipeline — see js/animations. Colors from css/tokens.css only. */
+/* RAG pipeline diagram (Cited RAG story). Colors come only from css/tokens.css.
+   Shared panel/caption/log styles live in css/sections.css ("Diagram primitives").
+   Default (no JS / reduced motion) = static labelled state: scenario "answered",
+   every step of the happy path lit, the refuse branch dim. */
+
+/* Nodes */
+.rag-pipeline .rp-box { fill: var(--navy-800); stroke: var(--navy-line); stroke-width: 1; transition: stroke var(--dur-base) var(--ease-out); }
+.rag-pipeline .diagram text { font-family: var(--font-mono); font-size: 12px; fill: var(--on-navy-muted); transition: fill var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out); }
+.rag-pipeline .diagram .rp-title { font-family: var(--font-body); font-size: 14px; font-weight: 500; fill: var(--on-navy); }
+.rag-pipeline .diagram .rp-sm { font-size: 10.5px; }
+.rag-pipeline .diagram .rp-reason { font-size: 10px; }
+.rag-pipeline .diagram .rp-top { fill: var(--accent-on-dark); }
+.rag-pipeline .rp-glow { fill: var(--accent-on-dark); opacity: 0; transition: opacity var(--dur-base) var(--ease-out); }
+.rag-pipeline .rp-qchip { fill: none; stroke: var(--on-navy-muted); stroke-width: 1; transition: stroke var(--dur-base) var(--ease-out); }
+.rag-pipeline .rp-tick { stroke: var(--accent-on-dark); stroke-width: 1.5; }
+
+/* Lit (active path) */
+.rag-pipeline .rp-node.is-on .rp-box,
+.rag-pipeline .rp-chips.is-on .rp-box { stroke: var(--accent-on-dark); }
+.rag-pipeline .rp-node.is-on .rp-title { fill: var(--accent-on-dark); }
+.rag-pipeline .rp-node.is-on text:not(.rp-title) { fill: var(--on-navy); }
+.rag-pipeline .rp-node--ans.is-on .rp-glow { opacity: 0.12; }
+.rag-pipeline .rp-match.is-on .rp-qchip { stroke: var(--accent-on-dark); }
+
+/* Gate 1 pass/fail label; refuse reason label */
+.rag-pipeline .rp-t--fail, .rag-pipeline .rp-rs--g1 { opacity: 0; }
+.rag-pipeline .diagram .rp-gate.is-fail .rp-t--pass { opacity: 0; }
+.rag-pipeline .diagram .rp-gate.is-fail .rp-t--fail { opacity: 1; }
+.rag-pipeline[data-refuse="g1"] .diagram .rp-rs--base { opacity: 0; }
+.rag-pipeline[data-refuse="g1"] .diagram .rp-rs--g1 { opacity: 1; }
+
+/* Connectors */
+.rag-pipeline .rp-link { stroke: var(--on-navy-muted); stroke-width: 1; opacity: 0.35; transition: stroke var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out), stroke-dashoffset 1s var(--ease-out) var(--d, 0s); }
+.rag-pipeline .rp-link.is-on { stroke: var(--accent-on-dark); opacity: 0.9; }
+
+/* Moving dots (decorative; only shown while live) */
+.rag-pipeline .rp-pkt { stroke: var(--accent-on-dark); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 0.01 200; stroke-dashoffset: 0; opacity: 0; }
+
+/* ---- Live mode (JS adds .is-live) ---------------------------------------- */
+
+/* Scroll draw-in: connectors draw, nodes rise in, staggered */
+.rag-pipeline.is-live .rp-link { stroke-dasharray: 100; stroke-dashoffset: 0; }
+.rag-pipeline.is-live .rp-node, .rag-pipeline.is-live .rp-chips { transition: opacity var(--dur-slow) var(--ease-out) calc(var(--i, 0) * 90ms), transform var(--dur-slow) var(--ease-out) calc(var(--i, 0) * 90ms); }
+.rag-pipeline.is-live.is-hold .rp-link { stroke-dashoffset: 100; }
+.rag-pipeline.is-live.is-hold .rp-node, .rag-pipeline.is-live.is-hold .rp-chips { opacity: 0; transform: translateY(10px); }
+
+/* Once the loop runs: unvisited nodes stay dim, so a refusal visibly stops short */
+.rag-pipeline.is-running .rp-node, .rag-pipeline.is-running .rp-chips { transition: opacity var(--dur-base) var(--ease-out); }
+.rag-pipeline.is-running .rp-node:not(.is-on) { opacity: 0.4; }
+.rag-pipeline.is-running .rp-node--refuse.is-on .rp-box { stroke: var(--accent-on-dark); }
+
+/* Passage chips flow in from pgvector, one after another */
+.rag-pipeline.is-running .rp-chip { opacity: 0.4; transform: translateY(-6px); transition: opacity var(--dur-base) var(--ease-out) calc(var(--j, 0) * 70ms), transform var(--dur-base) var(--ease-out) calc(var(--j, 0) * 70ms); }
+.rag-pipeline.is-running .rp-chips.is-on .rp-chip { opacity: 1; transform: none; }
+.rag-pipeline.is-running .rp-chips:not(.is-on) { opacity: 1; }
+
+/* Quote match appears only at the check step */
+.rag-pipeline.is-live .rp-match { opacity: 0; transition: opacity var(--dur-base) var(--ease-out); }
+.rag-pipeline.is-live .rp-match.is-on { opacity: 1; }
+
+.rag-pipeline .rp-pkt.is-go { animation: rp-travel 620ms var(--ease-out) both; }
+@keyframes rp-travel {
+  0% { stroke-dashoffset: 0; opacity: 0; }
+  12%, 85% { opacity: 1; }
+  100% { stroke-dashoffset: -100; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rag-pipeline.is-live .rp-pkt { animation: none; }
+}
