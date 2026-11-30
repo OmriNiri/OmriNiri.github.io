@@ -1,6 +1,6 @@
 # Design
 
-- **Palette:** navy `#041734` / `#17202e` / `#202a3e` (hero, contact), parchment `#f2f0eb` (body), eggshell `#fdfcfc` (cards), burgundy `#4f0423` (the one accent), blush `#ffc7c6` (accent on navy). All text pairs are at least 4.5:1.
+- **Palette:** navy `#041734` / `#17202e` / `#202a3e` (hero, contact), parchment `#f2f0eb` (body), eggshell `#fdfcfc` (cards), accent Merlot `#8b1538` on light and `#f0587d` on navy (`--accent` / `--accent-on-dark`; everything else derives from these). All text pairs are at least 4.5:1.
 - **Fonts:** Zodiak (serif display, variable) for headings and Satoshi (variable) for body. The system mono stack is used for labels and key hints. All fonts are self-hosted as WOFF2 under the ITF Free Font License.
 - **Type scale:** 12 / 14 / 16 / 18 / 24 / 32–48 / 48–104px (fluid `clamp`). Display tracking is −0.025em and body tracking is +0.01em.
 - **Spacing:** 4px base (4, 8, 12, 16, 24, 32, 48, 64, 96, 128). Max width 1200px, section gap 96–128px.
@@ -8,4 +8,4 @@
 - **Motion:** `cubic-bezier(0.19,1,0.22,1)`. Reveals take 0.8s, colour changes 0.4s, hovers 0.2s. All motion is off under `prefers-reduced-motion`.
 - **Unique element:** a live distributed-systems diagram in the hero. A cron tick wakes two pods, they race for a PostgreSQL advisory lock, and one runs the job against two databases while the other skips. It draws in as you scroll.
 - **Also:** a ⌘K / `/` command palette (Ctrl+K elsewhere) to jump to sections, projects and links.
-- **References:** idleFinance and checkly (navy), superHuman (parchment, blur header), impossibleFoods (burgundy), Linear (precision), monopo (easing), Auros (hero motion).
+- **References:** idleFinance and checkly (navy), superHuman (parchment, blur header), Luro / impossibleFoods (burgundy), Linear (precision), monopo (easing), Auros (hero motion).

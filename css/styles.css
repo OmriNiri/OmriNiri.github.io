@@ -43,10 +43,16 @@
   --cream-50: #fdfcfc;
   --cream-line: #dedad1;
 
-  /* Accent — impossibleFoods burgundy (blush on navy) */
-  --burgundy-700: #4f0423;
-  --burgundy-600: #7a1236;
-  --blush: #ffc7c6;
+  /* Accent — THE place to rebrand. Change these two values; everything else
+     (hover, glows, canvas animations, favicon/OG via `npm run brand`) derives from them. */
+  --accent: #8b1538;          /* Merlot — on light surfaces, 8.2:1 on cream-100 */
+  --accent-on-dark: #f0587d;  /* Merlot rose — on navy, 5.4:1 on navy-950 */
+
+  /* Accent — derived (do not hard-code) */
+  --accent-hover: color-mix(in oklab, var(--accent) 82%, white);
+  --accent-glow: color-mix(in srgb, var(--accent-on-dark) 40%, transparent);
+  --accent-wash: color-mix(in srgb, var(--accent) 55%, transparent);
+  --on-accent: #ffffff;
 
   /* Text roles (all ≥ 4.5:1 on their surface) */
   --ink: #17202e;             /* 14.4:1 on cream-100 */
@@ -205,9 +211,9 @@ code, kbd {
   font-weight: 400;
   letter-spacing: var(--tracking-eyebrow);
   text-transform: uppercase;
-  color: var(--burgundy-700);
+  color: var(--accent);
 }
-.eyebrow--on-navy { color: var(--blush); }
+.eyebrow--on-navy { color: var(--accent-on-dark); }
 
 .btn {
   display: inline-flex;
@@ -224,7 +230,15 @@ code, kbd {
               border-color var(--dur-base) var(--ease-out);
 }
 .btn--light { background: var(--cream-100); color: var(--navy-950); }
-.btn--light:hover { background: var(--blush); }
+.btn--light:hover { background: var(--accent-on-dark); }
+.btn--accent {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 0 0 0 var(--accent-glow);
+  transition: background-color var(--dur-base) var(--ease-out),
+              box-shadow var(--dur-slow) var(--ease-out);
+}
+.btn--accent:hover { background: var(--accent-hover); box-shadow: 0 0 28px 2px var(--accent-glow); }
 .btn--ghost { border-color: var(--navy-line); color: var(--on-navy); }
 .btn--ghost:hover { border-color: var(--on-navy); }
 
@@ -349,7 +363,7 @@ code, kbd {
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-display);
 }
-.hero__name em { color: var(--blush); }
+.hero__name em { color: var(--accent-on-dark); }
 
 .hero__title {
   max-width: 34rem;
@@ -432,7 +446,7 @@ code, kbd {
   font-size: var(--text-xs);
   letter-spacing: var(--tracking-eyebrow);
   text-transform: uppercase;
-  color: var(--burgundy-700);
+  color: var(--accent);
 }
 .card__facts dd { margin-top: var(--space-1); color: var(--ink-muted); }
 
@@ -447,9 +461,9 @@ code, kbd {
 .card__link {
   align-self: flex-start;
   font-weight: 500;
-  color: var(--burgundy-700);
+  color: var(--accent);
 }
-.card__link:hover { color: var(--burgundy-600); }
+.card__link:hover { color: var(--accent-hover); }
 
 /* Skills */
 .skill-groups { display: grid; border-top: 1px solid var(--cream-line); }
@@ -483,7 +497,7 @@ code, kbd {
   font-weight: 500;
   letter-spacing: -0.015em;
 }
-.timeline__org { color: var(--burgundy-700); font-weight: 500; }
+.timeline__org { color: var(--accent); font-weight: 500; }
 .timeline__desc { margin-top: var(--space-2); max-width: 40rem; color: var(--ink-muted); }
 
 /* Contact — navy band */
@@ -496,7 +510,7 @@ code, kbd {
   line-height: var(--leading-snug);
   letter-spacing: var(--tracking-display);
 }
-.contact__title em { color: var(--blush); }
+.contact__title em { color: var(--accent-on-dark); }
 .contact__text { margin-top: var(--space-4); color: var(--on-navy-muted); }
 .contact__links {
   display: flex;

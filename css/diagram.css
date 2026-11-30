@@ -44,35 +44,35 @@
 
 /* Connectors */
 .link { stroke: var(--on-navy-muted); stroke-width: 1; opacity: 0.35; transition: stroke var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out), stroke-dashoffset 1s var(--ease-out) var(--d, 0s); }
-.link.is-hot { stroke: var(--blush); opacity: 0.9; }
+.link.is-hot { stroke: var(--accent-on-dark); opacity: 0.9; }
 
 /* Moving dots (decorative; only shown while live) */
-.pkt { stroke: var(--blush); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 0.01 200; stroke-dashoffset: 0; opacity: 0; }
+.pkt { stroke: var(--accent-on-dark); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 0.01 200; stroke-dashoffset: 0; opacity: 0; }
 
-.cron-pulse { fill: none; stroke: var(--blush); opacity: 0; transform-box: fill-box; transform-origin: center; }
-.lock-glow { fill: var(--blush); opacity: 0; transition: opacity var(--dur-base) var(--ease-out); }
+.cron-pulse { fill: none; stroke: var(--accent-on-dark); opacity: 0; transform-box: fill-box; transform-origin: center; }
+.lock-glow { fill: var(--accent-on-dark); opacity: 0; transition: opacity var(--dur-base) var(--ease-out); }
 
 /* Status text */
 .status { opacity: 0; }
-.is-winner .status--acq { opacity: 1; fill: var(--blush); }
+.is-winner .status--acq { opacity: 1; fill: var(--accent-on-dark); }
 .is-loser .status--skip { opacity: 1; }
-.is-winner .box { stroke: var(--blush); }
+.is-winner .box { stroke: var(--accent-on-dark); }
 
-.is-held .box { stroke: var(--blush); }
+.is-held .box { stroke: var(--accent-on-dark); }
 .is-held .lock-glow { opacity: 0.12; }
-.is-held .title { fill: var(--blush); }
-.is-held .glyph { stroke: var(--blush); }
+.is-held .title { fill: var(--accent-on-dark); }
+.is-held .glyph { stroke: var(--accent-on-dark); }
 .is-held .mono { fill: var(--on-navy); }
-.is-glow .box { stroke: var(--blush); }
+.is-glow .box { stroke: var(--accent-on-dark); }
 .node--cron .glyph { stroke: var(--on-navy-muted); }
 
 /* ---- Live mode (JS adds .is-live) ---------------------------------------- */
 
 /* Idle look; JS adds .is-on / state classes per step */
 .is-live .link.is-hot { stroke: var(--on-navy-muted); opacity: 0.35; }
-.is-live .link.is-hot.is-on { stroke: var(--blush); opacity: 0.9; }
+.is-live .link.is-hot.is-on { stroke: var(--accent-on-dark); opacity: 0.9; }
 .is-live .node--db.is-glow .box { stroke: var(--navy-line); }
-.is-live .node--db.is-glow.is-on .box { stroke: var(--blush); }
+.is-live .node--db.is-glow.is-on .box { stroke: var(--accent-on-dark); }
 
 /* Scroll draw-in: connectors draw, nodes rise in, staggered */
 .is-live .link { stroke-dasharray: 100; stroke-dashoffset: 0; }
@@ -85,7 +85,7 @@
 .is-live[data-step="race"] .pkt--race,
 .is-live[data-step="work"] .pkt--work { animation: travel 900ms var(--ease-out) both; }
 .is-live[data-step="tick"] .cron-pulse { animation: pulse 900ms var(--ease-out) both; }
-.is-live[data-step="tick"] .node--cron .box { stroke: var(--blush); }
+.is-live[data-step="tick"] .node--cron .box { stroke: var(--accent-on-dark); }
 
 @keyframes travel {
   0% { stroke-dashoffset: 0; opacity: 0; }

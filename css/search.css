@@ -84,7 +84,7 @@
 }
 .cp__item[aria-selected="true"] { background: var(--navy-800); }
 .cp__item .cp__icon { color: var(--on-navy-muted); }
-.cp__item[aria-selected="true"] .cp__icon { color: var(--blush); }
+.cp__item[aria-selected="true"] .cp__icon { color: var(--accent-on-dark); }
 .cp__text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .cp__title { font-size: var(--text-sm); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cp__sub { color: var(--on-navy-muted); font-size: var(--text-xs); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
