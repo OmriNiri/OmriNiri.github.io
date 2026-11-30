@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Omri Niri — Full-stack engineer in Zürich</title>
+  <meta name="description" content="Omri Niri, full-stack engineer in Zürich. TypeScript, NestJS, Angular and PostgreSQL: distributed jobs, test pipelines and cited RAG systems.">
+  <link rel="canonical" href="https://omriniri.github.io/">
+  <meta name="theme-color" content="#041734">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://omriniri.github.io/">
+  <meta property="og:title" content="Omri Niri — Full-stack engineer">
+  <meta property="og:description" content="TypeScript, NestJS, Angular, PostgreSQL. Based in Zürich, Switzerland.">
+  <meta property="og:image" content="https://omriniri.github.io/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Omri Niri — Full-stack engineer, Zürich">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <link rel="preload" href="assets/fonts/zodiak-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/satoshi-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/diagram.css">
+  <link rel="stylesheet" href="css/search.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="site-header__inner">
+      <a class="wordmark" href="#top" aria-label="Omri Niri, back to top">Omri Niri</a>
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#background">Background</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="search-trigger" type="button" data-search-trigger aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K /">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="search-trigger__label">Search</span>
+        <kbd class="kbd" data-shortcut-label>⌘K</kbd>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. Hero -->
+    <section class="hero" id="top" aria-labelledby="hero-name">
+      <div class="hero__bloom" aria-hidden="true"></div>
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <p class="eyebrow eyebrow--on-navy">Open to work · Zürich, Switzerland</p>
+          <h1 class="hero__name" id="hero-name">Omri <em>Niri</em></h1>
+          <p class="hero__title">Full-stack engineer — TypeScript, NestJS, Angular, PostgreSQL</p>
+          <ul class="hero__links" aria-label="Profiles and contact">
+            <li><a class="btn btn--light" href="#contact">Get in touch</a></li>
+            <li><a class="link-quiet" href="https://github.com/OmriNiri" rel="me noopener">GitHub</a></li>
+            <li><a class="link-quiet" href="https://www.linkedin.com/in/omri-niri-620643231" rel="me noopener">LinkedIn</a></li>
+          </ul>
+        </div>
+
+        <!-- Signature element: owned by css/diagram.css + js/diagram.js -->
+        <figure class="hero__diagram" id="systems-diagram" aria-labelledby="diagram-caption">
+          <figcaption id="diagram-caption" class="diagram-caption">
+            A cron tick wakes two pods. Both try <code>pg_try_advisory_lock</code>; one wins and runs the job across two databases, the other skips.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. Intro -->
+    <section class="section intro" id="about" aria-labelledby="about-title">
+      <div class="container intro__grid">
+        <h2 class="eyebrow" id="about-title">About</h2>
+        <!-- TODO: owner to approve final intro text -->
+        <p class="intro__lead reveal">
+          I build production systems end to end: PostgreSQL schemas, NestJS and Java services, and Angular frontends.
+          At Nexxen, an ad-tech company, I designed a new service from scratch, automated the team's flagship privacy-request workflow,
+          and owned the testing pipeline from integration tests to CI diagnostics.
+          Today I work as a research assistant at ZHAW on resource-aware scheduling for distributed AI training across cloud and HPC systems.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. Selected work -->
+    <section class="section work" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow">Selected work</p>
+          <h2 class="section__title" id="work-title">Systems that stay correct when it matters.</h2>
+        </header>
+
+        <div class="cards">
+          <!-- TODO: owner to confirm wording is OK to say publicly -->
+          <article class="card reveal" id="project-nexxen" aria-labelledby="project-nexxen-title">
+            <p class="card__meta">Nexxen · Ad-tech platform · 2025–2026</p>
+            <h3 class="card__title" id="project-nexxen-title">Coordinated jobs across pods &amp; databases</h3>
+            <dl class="card__facts">
+              <div>
+                <dt>Problem</dt>
+                <dd>A scheduled job had to coordinate work across two databases while running on two pods, without the pods stepping on each other. A key compliance workflow was handled fully by hand.</dd>
+              </div>
+              <div>
+                <dt>My part</dt>
+                <dd>Designed and built the service from scratch: a cron-driven job that uses PostgreSQL advisory locks to orchestrate both pods safely. Led the automation of privacy-request handling with SLA deadline tracking and notifications to Jira, email and Slack.</dd>
+              </div>
+              <div>
+                <dt>Result</dt>
+                <dd>Safe multi-pod scheduling, and a manual process replaced by an automated workflow. Alongside it, 100+ tickets across UI, backend and tests, including Kafka integration tests and a Playwright E2E suite kept green in CI.</dd>
+              </div>
+            </dl>
+            <ul class="tags" aria-label="Stack">
+              <li>TypeScript</li><li>NestJS</li><li>PostgreSQL</li><li>Kafka</li><li>Angular</li><li>Playwright</li>
+            </ul>
+          </article>
+
+          <article class="card reveal" id="project-rag" aria-labelledby="project-rag-title">
+            <p class="card__meta">Personal project · Open source</p>
+            <h3 class="card__title" id="project-rag-title">Cited RAG with Evals</h3>
+            <dl class="card__facts">
+              <div>
+                <dt>Problem</dt>
+                <dd>Answers about Swiss employment law are only useful if every claim can be traced back to the source text.</dd>
+              </div>
+              <div>
+                <dt>My part</dt>
+                <dd>Built a question-answering API that answers only with machine-checked citations, or refuses. Every quote must appear verbatim in the cited passage; refusal gates catch low retrieval scores and thin context.</dd>
+              </div>
+              <div>
+                <dt>Result</dt>
+                <dd>On a hand-verified evaluation set, vector search reached hit@5 of 29/30 (keyword 20/30, hybrid 25/30), with 37/40 correct answer-or-refuse decisions. CI runs 182 unit tests, integration tests on real PostgreSQL and a retrieval-quality gate.</dd>
+              </div>
+            </dl>
+            <ul class="tags" aria-label="Stack">
+              <li>TypeScript</li><li>NestJS</li><li>pgvector</li><li>Ollama</li><li>Vitest</li><li>GitHub Actions</li>
+            </ul>
+            <a class="card__link" href="https://github.com/OmriNiri/cited-Rag-With-Evals" rel="noopener">View repository <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Skills -->
+    <section class="section skills" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow">Skills</p>
+          <h2 class="section__title" id="skills-title">Tools I use every day.</h2>
+        </header>
+        <dl class="skill-groups reveal">
+          <div><dt>Backend</dt><dd>TypeScript, NestJS, Node.js, Java, TypeORM, REST API design</dd></div>
+          <div><dt>Frontend</dt><dd>Angular, RxJS, TypeScript</dd></div>
+          <div><dt>Databases</dt><dd>PostgreSQL, schema design, advisory locks, pgvector</dd></div>
+          <div><dt>Cloud &amp; infrastructure</dt><dd>Kubernetes, Docker, OpenStack (Nova, Neutron, Cinder, Glance), KVM/QEMU, libvirt</dd></div>
+          <div><dt>Testing &amp; CI</dt><dd>Integration testing, Playwright E2E, Vitest, CI pipeline debugging, GitHub Actions</dd></div>
+          <div><dt>Scripting &amp; tooling</dt><dd>Bash, Python, Linux CLI, Kafka, Claude Code workflow automation</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 5. Background -->
+    <section class="section background" id="background" aria-labelledby="background-title">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow">Background</p>
+          <h2 class="section__title" id="background-title">Where I've been.</h2>
+        </header>
+        <ol class="timeline">
+          <li class="timeline__item reveal">
+            <p class="timeline__when">Sep 2026 – present</p>
+            <div>
+              <h3 class="timeline__role">Research Assistant (50%)</h3>
+              <p class="timeline__org">ZHAW Institute of Computer Science (InIT)</p>
+              <p class="timeline__desc">Resource-aware scheduling for distributed AI training on federated cloud–HPC systems, with OpenStack, Kubernetes and KVM.</p>
+            </div>
+          </li>
+          <li class="timeline__item reveal">
+            <p class="timeline__when">May 2025 – Aug 2026</p>
+            <div>
+              <h3 class="timeline__role">Software Engineer</h3>
+              <p class="timeline__org">Nexxen</p>
+              <p class="timeline__desc">Full-stack work on an ad-tech platform: NestJS and Java services, PostgreSQL, Kafka, Angular, and the team's test pipeline.</p>
+            </div>
+          </li>
+          <li class="timeline__item reveal">
+            <p class="timeline__when">Graduated Jul 2026</p>
+            <div>
+              <h3 class="timeline__role">BSc Computer Science</h3>
+              <p class="timeline__org">Reichman University</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. Contact -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container contact__inner">
+        <p class="eyebrow eyebrow--on-navy">Contact</p>
+        <h2 class="contact__title" id="contact-title">Let's build something <em>reliable.</em></h2>
+        <p class="contact__text">Open to full-stack roles in the Zürich area.</p>
+        <ul class="contact__links">
+          <li><a class="btn btn--light" href="mailto:omrin23@gmail.com">omrin23@gmail.com</a></li>
+          <!-- TODO: owner to supply web CV (no phone, no street address) at assets/cv/omri-niri-cv.pdf -->
+          <li><a class="btn btn--ghost" href="assets/cv/omri-niri-cv.pdf" download>Download CV (PDF)</a></li>
+          <li><a class="link-quiet" href="https://github.com/OmriNiri" rel="me noopener">GitHub</a></li>
+          <li><a class="link-quiet" href="https://www.linkedin.com/in/omri-niri-620643231" rel="me noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span data-year>2026</span> Omri Niri · Hand-built with HTML, CSS and a little JavaScript.</p>
+    </div>
+  </footer>
+</body>
+</html>
