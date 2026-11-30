@@ -1,1 +1,58 @@
-/* effects — see js/animations. Colors from css/tokens.css only. */
+/* effects — text effects driven by js/animations/text-effects.js.
+   Colors from css/tokens.css only. All of it needs JS + motion allowed
+   (the JS bails out under reduced motion), so plain text is the fallback. */
+
+/* Word-by-word reveal: --w (0..1) per word, set from scroll. */
+.is-split .w {
+  opacity: calc(0.2 + 0.8 * var(--w, 1));
+}
+
+/* Live parallax/lift variables (written by JS, translate is its own property so
+   it never fights the .reveal transform). */
+.fx .section__head { translate: 0 var(--par, 0px); }
+.fx .hero__text {
+  opacity: var(--hero-o, 1);
+  translate: 0 var(--hero-y, 0px);
+}
+
+/* Scroll-linked sheen: a narrow bright band over the unchanged base colour. */
+@property --drift {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .fx [data-sheen],
+  .fx [data-sheen] em {
+    --sheen-base: var(--on-navy);
+    --sheen-band: color-mix(in srgb, white 82%, var(--accent-on-dark) 18%);
+    background-image: linear-gradient(100deg,
+      var(--sheen-base) 0%, var(--sheen-base) 40%,
+      var(--sheen-band) 50%,
+      var(--sheen-base) 60%, var(--sheen-base) 100%);
+    background-size: 300% 100%;
+    background-position: calc((var(--sheen, 0) + var(--drift)) * 100%) 0;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  .fx [data-sheen] em {
+    --sheen-base: var(--accent-on-dark);
+    --sheen-band: color-mix(in srgb, white 55%, var(--accent-on-dark) 45%);
+  }
+  .fx [data-sheen] {
+    animation: sheen-drift 16s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes sheen-drift {
+  from { --drift: -0.05; }
+  to   { --drift: 0.05; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-sheen] { animation: none; }
+}

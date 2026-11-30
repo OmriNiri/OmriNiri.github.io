@@ -279,13 +279,36 @@
    Motion — reveals only when JS runs and motion is allowed
    ========================================================================== */
 @media (prefers-reduced-motion: no-preference) {
+  /* Default: rise + blur-to-sharp (small elements only; filter is cheap there). */
   .js .reveal {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translate3d(0, 32px, 0);
+    filter: blur(6px);
     transition: opacity var(--dur-slow) var(--ease-out),
-                transform 1.25s var(--ease-out);
+                transform 1.25s var(--ease-out),
+                filter var(--dur-slow) var(--ease-out);
   }
-  .js .reveal.is-visible { opacity: 1; transform: none; }
+  .js .reveal.is-visible { opacity: 1; transform: none; filter: none; }
+
+  /* Timeline items slide in from the left. */
+  .js .reveal[data-reveal="left"] { transform: translate3d(-40px, 0, 0); }
+  .js .reveal[data-reveal="left"].is-visible { transform: none; }
+
+  /* Cascade: the container is static, its rows rise in sequence (--i). */
+  .js .reveal[data-reveal="cascade"],
+  .js .reveal[data-reveal="cascade"].is-visible {
+    opacity: 1; transform: none; filter: none; transition: none;
+  }
+  .js .reveal[data-reveal="cascade"] > * {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+    filter: blur(5px);
+    transition: opacity var(--dur-slow) var(--ease-out),
+                transform 1.1s var(--ease-out),
+                filter var(--dur-slow) var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 80ms);
+  }
+  .js .reveal[data-reveal="cascade"].is-visible > * { opacity: 1; transform: none; filter: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
