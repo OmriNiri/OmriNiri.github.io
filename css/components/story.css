@@ -6,7 +6,7 @@
    --pre / --move / --enter on the article; every visual mapping is calc() here. */
 
 .story {
-  --story-length: 260vh;
+  --story-length: 400vh; /* scroll distance per project; pacing ratios live in story.js CONFIG */
   position: relative;
   margin-top: var(--space-24);
 }
