@@ -257,7 +257,6 @@
   letter-spacing: var(--tracking-display);
 }
 .contact__title em { color: var(--accent-on-dark); }
-.contact__text { margin-top: var(--space-4); color: var(--on-navy-muted); }
 .contact__links {
   display: flex;
   flex-wrap: wrap;
