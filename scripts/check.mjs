@@ -29,6 +29,19 @@ else {
   if (!existsSync(join(root, SITE.cv))) console.warn(`! TODO: ${SITE.cv} does not exist yet`);
 }
 
+// Share preview must match the hero title (og:title, <title>, OG image template).
+{
+  const heroTitle = html.match(/class="hero__title">([^<]+)</)?.[1].trim() ?? '';
+  const role = heroTitle.split(' — ')[0]; // e.g. "Software engineer"
+  const og = readFileSync(join(root, 'scripts/brand/og.html'), 'utf8');
+  const metas = [
+    ['og:title', html.match(/property="og:title" content="([^"]+)"/)?.[1] ?? ''],
+    ['<title>', html.match(/<title>([^<]+)<\/title>/)?.[1] ?? ''],
+  ];
+  for (const [name, v] of metas) v.includes(role) ? ok(`${name} matches hero role "${role}"`) : fail(`${name} ("${v}") does not mention the hero role "${role}"`);
+  og.includes(heroTitle) ? ok('OG image template matches hero title') : fail(`scripts/brand/og.html subtitle differs from hero title "${heroTitle}" — update it and run npm run brand`);
+}
+
 // Only css/tokens.css may define raw colors.
 const files = execFileSync('git', ['ls-files', 'css', 'js'], { cwd: root, encoding: 'utf8' }).trim().split('\n');
 for (const f of files) {
