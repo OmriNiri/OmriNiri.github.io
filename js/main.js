@@ -1,10 +1,13 @@
 // Entry point. Progressive enhancement only: the page is complete without JS.
-import { initSearch } from './search.js';
-import { initDiagram } from './diagram.js';
+import { reducedMotion } from './lib/motion.js';
+import { initSearch } from './features/search.js';
+import { initLockDiagram } from './animations/lock-diagram.js';
+import { initRagPipeline } from './animations/rag-pipeline.js';
+import { initBrain } from './animations/brain.js';
+import { initStories } from './animations/story.js';
+import { initTextEffects } from './animations/text-effects.js';
 
 document.documentElement.classList.add('js');
-
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function initHeader() {
   const header = document.querySelector('[data-header]');
@@ -43,4 +46,8 @@ initHeader();
 initReveals();
 initYear();
 initSearch();
-initDiagram({ reducedMotion });
+initLockDiagram();
+initRagPipeline();
+initBrain();
+initStories();
+initTextEffects();

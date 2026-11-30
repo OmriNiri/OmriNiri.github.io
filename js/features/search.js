@@ -1,6 +1,6 @@
 // Command palette: Cmd/Ctrl+K or "/" opens a native <dialog> with fuzzy search.
-// The email address is read from the page's own mailto link (single source of truth).
-const EMAIL = document.querySelector('a[href^="mailto:"]')?.getAttribute('href').slice(7).split('?')[0] || '';
+import { SEARCH_ITEMS, SITE } from '../config.js';
+
 const I = {
   hash: '<path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/>',
   box: '<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/>',
@@ -9,20 +9,7 @@ const I = {
   copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>',
   down: '<path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/>',
 };
-const ITEMS = [
-  ['Sections', 'About', 'Who I am', '#about', 'hash', 'intro me zhaw'],
-  ['Sections', 'Selected work', 'Projects and case studies', '#work', 'hash', 'projects portfolio'],
-  ['Sections', 'Skills', 'Tools I use every day', '#skills', 'hash', 'stack tech'],
-  ['Sections', 'Background', 'Experience timeline', '#background', 'hash', 'cv experience career'],
-  ['Sections', 'Contact', 'Get in touch', '#contact', 'hash', 'email reach hire'],
-  ['Projects', 'Coordinated jobs across pods & databases', 'Nexxen · PostgreSQL advisory locks', '#project-nexxen', 'box', 'nexxen postgres advisory lock pods cron kafka privacy projects'],
-  ['Projects', 'Cited RAG with Evals', 'pgvector · evals · citations', '#project-rag', 'box', 'rag llm ai pgvector ollama evals projects'],
-  ['Links & actions', 'GitHub', 'github.com/OmriNiri', 'https://github.com/OmriNiri', 'ext', 'code repos'],
-  ['Links & actions', 'LinkedIn', 'Profile', 'https://www.linkedin.com/in/omri-niri-620643231', 'ext', 'social'],
-  ['Links & actions', 'Email', EMAIL, 'mailto:' + EMAIL, 'mail', 'contact mail'],
-  ['Links & actions', 'Copy email address', EMAIL, 'copy', 'copy', 'clipboard contact'],
-  ['Links & actions', 'Download CV (PDF)', 'Résumé', 'assets/cv/omri-niri-cv.pdf', 'down', 'resume cv'],
-].map(([group, title, sub, href, icon, kw], i) => ({ group, title, sub, href, icon, hay: `${title} ${kw}`.toLowerCase(), id: 'cp-opt-' + i }));
+const ITEMS = SEARCH_ITEMS.map(([group, title, sub, href, icon, kw], i) => ({ group, title, sub, href, icon, hay: `${title} ${kw}`.toLowerCase(), id: 'cp-opt-' + i }));
 const CHIPS = ['Projects', 'Nexxen', 'RAG', 'Skills', 'CV', 'Contact'];
 
 const svg = (p) => `<svg class="cp__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${p}</svg>`;
@@ -130,7 +117,7 @@ export function initSearch() {
   function activate(it) {
     if (it.href === 'copy') {
       const t = document.getElementById(it.id)?.querySelector('.cp__title');
-      navigator.clipboard?.writeText(EMAIL).then(() => {
+      navigator.clipboard?.writeText(SITE.email).then(() => {
         if (!t) return;
         t.textContent = 'Copied';
         setTimeout(() => { t.textContent = it.title; }, 1500);

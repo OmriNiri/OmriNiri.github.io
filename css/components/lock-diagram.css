@@ -1,0 +1,70 @@
+/* Advisory-lock diagram (Nexxen story). Colors come only from css/tokens.css.
+   Shared panel/caption/log styles live in css/sections.css ("Diagram primitives").
+   Default (no JS / reduced motion) = static labelled state: pod-a acquired,
+   pod-b skipped, lock held, both databases connected. */
+
+/* Nodes */
+.lock-diagram .box { fill: var(--navy-800); stroke: var(--navy-line); stroke-width: 1; transition: stroke var(--dur-base) var(--ease-out); }
+.lock-diagram .diagram text { font-family: var(--font-mono); font-size: 12px; fill: var(--on-navy-muted); transition: fill var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out); }
+.lock-diagram .diagram .title { font-family: var(--font-body); font-size: 14px; font-weight: 500; fill: var(--on-navy); }
+.lock-diagram .diagram .title--mono { font-family: var(--font-mono); font-size: 12px; }
+.lock-diagram .glyph { stroke: var(--on-navy-muted); stroke-width: 1.25; transition: stroke var(--dur-base) var(--ease-out); }
+
+/* Connectors */
+.lock-diagram .link { stroke: var(--on-navy-muted); stroke-width: 1; opacity: 0.35; transition: stroke var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out), stroke-dashoffset 1s var(--ease-out) var(--d, 0s); }
+.lock-diagram .link.is-hot { stroke: var(--accent-on-dark); opacity: 0.9; }
+
+/* Moving dots (decorative; only shown while live) */
+.lock-diagram .pkt { stroke: var(--accent-on-dark); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 0.01 200; stroke-dashoffset: 0; opacity: 0; }
+
+.lock-diagram .cron-pulse { fill: none; stroke: var(--accent-on-dark); opacity: 0; transform-box: fill-box; transform-origin: center; }
+.lock-diagram .lock-glow { fill: var(--accent-on-dark); opacity: 0; transition: opacity var(--dur-base) var(--ease-out); }
+
+/* Status text */
+.lock-diagram .status { opacity: 0; }
+.lock-diagram .is-winner .status--acq { opacity: 1; fill: var(--accent-on-dark); }
+.lock-diagram .is-loser .status--skip { opacity: 1; }
+.lock-diagram .is-winner .box { stroke: var(--accent-on-dark); }
+
+.lock-diagram .is-held .box { stroke: var(--accent-on-dark); }
+.lock-diagram .is-held .lock-glow { opacity: 0.12; }
+.lock-diagram .is-held .title { fill: var(--accent-on-dark); }
+.lock-diagram .is-held .glyph { stroke: var(--accent-on-dark); }
+.lock-diagram .is-held .mono { fill: var(--on-navy); }
+.lock-diagram .is-glow .box { stroke: var(--accent-on-dark); }
+.lock-diagram .node--cron .glyph { stroke: var(--on-navy-muted); }
+
+/* ---- Live mode (JS adds .is-live) ---------------------------------------- */
+
+/* Idle look; JS adds .is-on / state classes per step */
+.lock-diagram.is-live .link.is-hot { stroke: var(--on-navy-muted); opacity: 0.35; }
+.lock-diagram.is-live .link.is-hot.is-on { stroke: var(--accent-on-dark); opacity: 0.9; }
+.lock-diagram.is-live .node--db.is-glow .box { stroke: var(--navy-line); }
+.lock-diagram.is-live .node--db.is-glow.is-on .box { stroke: var(--accent-on-dark); }
+
+/* Scroll draw-in: connectors draw, nodes rise in, staggered */
+.lock-diagram.is-live .link { stroke-dasharray: 100; stroke-dashoffset: 0; }
+.lock-diagram.is-live .node { transition: opacity var(--dur-slow) var(--ease-out) calc(var(--i, 0) * 90ms), transform var(--dur-slow) var(--ease-out) calc(var(--i, 0) * 90ms); }
+.lock-diagram.is-live.is-hold .link { stroke-dashoffset: 100; }
+.lock-diagram.is-live.is-hold .node { opacity: 0; transform: translateY(10px); }
+
+/* Steps */
+.is-live[data-step="tick"] .pkt--tick,
+.is-live[data-step="race"] .pkt--race,
+.lock-diagram.is-live[data-step="work"] .pkt--work { animation: travel 900ms var(--ease-out) both; }
+.lock-diagram.is-live[data-step="tick"] .cron-pulse { animation: pulse 900ms var(--ease-out) both; }
+.lock-diagram.is-live[data-step="tick"] .node--cron .box { stroke: var(--accent-on-dark); }
+
+@keyframes travel {
+  0% { stroke-dashoffset: 0; opacity: 0; }
+  12%, 85% { opacity: 1; }
+  100% { stroke-dashoffset: -100; opacity: 0; }
+}
+@keyframes pulse {
+  from { transform: scale(1); opacity: 0.8; }
+  to { transform: scale(1.18, 1.35); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lock-diagram.is-live .pkt, .lock-diagram.is-live .cron-pulse { animation: none; }
+}

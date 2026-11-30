@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- Open Graph image template (1200×630). Rendered by `npm run brand`.
+     Colors come from css/tokens.css — never hard-code them here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../css/tokens.css">
+<style>
+  html, body { margin: 0; }
+  body {
+    position: relative; width: 1200px; height: 630px; overflow: hidden;
+    background: var(--navy-950); color: var(--on-navy); font-family: var(--font-body);
+  }
+  .bloom {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 620px 520px at 92% 8%, var(--accent-wash), transparent 70%),
+      radial-gradient(ellipse 760px 600px at 80% 0%, var(--bloom-glow), var(--bloom-deep) 45%, transparent 75%);
+  }
+  .c { position: absolute; inset: 0 96px; }
+  .eyebrow { position: absolute; top: 150px; font: 500 22px var(--font-mono); letter-spacing: .2em; color: var(--accent-on-dark); }
+  h1 { position: absolute; top: 195px; margin: 0; font: 500 148px/1.1 var(--font-display); letter-spacing: -.02em; }
+  h1 em { color: var(--accent-on-dark); }
+  .sub { position: absolute; top: 385px; font-size: 32px; color: var(--on-navy-muted); }
+  .rule { position: absolute; bottom: 90px; left: 0; right: 0; border-top: 1px solid var(--navy-line); }
+  .url { position: absolute; bottom: 50px; font-size: 22px; font-weight: 500; color: var(--on-navy-muted); }
+</style>
+</head>
+<body>
+  <div class="bloom"></div>
+  <div class="c">
+    <div class="eyebrow">ZÜRICH, SWITZERLAND</div>
+    <h1>Omri <em>Niri</em></h1>
+    <div class="sub">Full-stack engineer — TypeScript, NestJS, Angular, PostgreSQL</div>
+    <div class="rule"></div>
+    <div class="url">omriniri.github.io</div>
+  </div>
+</body>
+</html>

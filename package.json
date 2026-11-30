@@ -1,0 +1,13 @@
+{
+  "name": "omriniri.github.io",
+  "private": true,
+  "description": "Personal portfolio of Omri Niri — static site, no build step.",
+  "type": "module",
+  "scripts": {
+    "serve": "python3 -m http.server 8000",
+    "check": "node scripts/check.mjs",
+    "brand": "node scripts/build-brand.mjs",
+    "lighthouse": "npx -y lighthouse@12 http://localhost:8000 --view"
+  },
+  "engines": { "node": ">=20" }
+}
