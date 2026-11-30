@@ -16,13 +16,8 @@
   .hero { min-height: 100dvh; }
 }
 @media (min-width: 64em) {
-  .hero {
-    min-height: min(100svh, 56rem);
-    padding-block: calc(var(--header-h) + var(--space-16)) var(--space-24);
-  }
-  @supports (height: 100dvh) {
-    .hero { min-height: min(100dvh, 56rem); }
-  }
+  /* Always fill the first screen (no height cap, so no cream sliver on tall displays). */
+  .hero { padding-block: calc(var(--header-h) + var(--space-16)) var(--space-24); }
 }
 
 .hero__bloom {
