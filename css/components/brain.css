@@ -7,3 +7,10 @@
   display: block;
   will-change: transform;
 }
+
+/* Hidden until colors resolve (brain.js adds .is-ready) so no unstyled frame is ever visible. */
+.hero__brain canvas {
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+.hero__brain canvas.is-ready { opacity: 1; }
