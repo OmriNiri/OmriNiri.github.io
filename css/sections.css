@@ -1,0 +1,228 @@
+/* ==========================================================================
+   Hero — navy, idleFinance bloom
+   ========================================================================== */
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: min(100svh, 56rem);
+  display: flex;
+  align-items: center;
+  padding-block: calc(var(--header-h) + var(--space-16)) var(--space-24);
+  background: var(--navy-950);
+  color: var(--on-navy);
+}
+
+.hero__bloom {
+  position: absolute;
+  inset: -20% -10% auto auto;
+  width: 70rem;
+  height: 70rem;
+  background: radial-gradient(circle at 60% 40%, var(--bloom-glow), var(--bloom-deep) 35%, transparent 65%);
+  pointer-events: none;
+}
+
+.hero__grid {
+  position: relative;
+  display: grid;
+  gap: var(--space-16);
+  align-items: center;
+}
+@media (min-width: 64em) {
+  .hero__grid { grid-template-columns: 1.1fr 1fr; }
+}
+
+.hero__name {
+  margin-top: var(--space-6);
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  font-weight: 400;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+}
+.hero__name em { color: var(--accent-on-dark); }
+
+.hero__title {
+  max-width: 34rem;
+  margin-top: var(--space-6);
+  font-size: var(--text-lg);
+  color: var(--on-navy-muted);
+}
+
+.hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-6);
+  margin-top: var(--space-8);
+}
+.hero__links .link-quiet { color: var(--on-navy); }
+
+.diagram-caption {
+  font-size: var(--text-sm);
+  color: var(--on-navy-muted);
+}
+
+/* ==========================================================================
+   Sections
+   ========================================================================== */
+.section { padding-block: var(--space-24); }
+@media (min-width: 64em) { .section { padding-block: var(--space-32); } }
+
+.section__head { margin-bottom: var(--space-12); }
+.section__title {
+  margin-top: var(--space-3);
+  max-width: 22ch;
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 400;
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-display);
+}
+
+/* Intro */
+.intro { border-bottom: 1px solid var(--cream-line); }
+.intro__grid { display: grid; gap: var(--space-6); }
+@media (min-width: 64em) {
+  .intro__grid { grid-template-columns: 1fr 3fr; }
+}
+.intro__lead {
+  max-width: 46rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+/* Work cards — eventLabs eggshell, Linear hairlines */
+.cards { display: grid; gap: var(--space-6); }
+@media (min-width: 56em) { .cards { grid-template-columns: repeat(2, 1fr); } }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-8);
+  background: var(--cream-50);
+  border: 1px solid var(--cream-line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-whisper);
+}
+.card__meta { font-size: var(--text-sm); color: var(--ink-muted); }
+.card__title {
+  margin-top: calc(-1 * var(--space-4));
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 500;
+  line-height: var(--leading-snug);
+  letter-spacing: -0.015em;
+}
+.card__facts { display: grid; gap: var(--space-4); }
+.card__facts dt {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.card__facts dd { margin-top: var(--space-1); color: var(--ink-muted); }
+
+.tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: auto; }
+.tags li {
+  padding: 0.125rem var(--space-3);
+  border: 1px solid var(--cream-line);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+}
+
+.card__link {
+  align-self: flex-start;
+  font-weight: 500;
+  color: var(--accent);
+}
+.card__link:hover { color: var(--accent-hover); }
+
+/* Skills */
+.skill-groups { display: grid; border-top: 1px solid var(--cream-line); }
+.skill-groups > div {
+  display: grid;
+  gap: var(--space-1) var(--space-8);
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--cream-line);
+}
+@media (min-width: 48em) {
+  .skill-groups > div { grid-template-columns: 14rem 1fr; }
+}
+.skill-groups dt { font-weight: 500; }
+.skill-groups dd { color: var(--ink-muted); }
+
+/* Background timeline */
+.timeline { display: grid; border-top: 1px solid var(--cream-line); }
+.timeline__item {
+  display: grid;
+  gap: var(--space-2) var(--space-8);
+  padding-block: var(--space-6);
+  border-bottom: 1px solid var(--cream-line);
+}
+@media (min-width: 48em) {
+  .timeline__item { grid-template-columns: 14rem 1fr; }
+}
+.timeline__when { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--ink-muted); }
+.timeline__role {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+.timeline__org { color: var(--accent); font-weight: 500; }
+.timeline__desc { margin-top: var(--space-2); max-width: 40rem; color: var(--ink-muted); }
+
+/* Contact — navy band */
+.contact { background: var(--navy-950); color: var(--on-navy); }
+.contact__title {
+  margin-top: var(--space-4);
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 400;
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-display);
+}
+.contact__title em { color: var(--accent-on-dark); }
+.contact__text { margin-top: var(--space-4); color: var(--on-navy-muted); }
+.contact__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-6);
+  margin-top: var(--space-8);
+}
+
+/* Footer */
+.site-footer {
+  padding-block: var(--space-8);
+  background: var(--navy-950);
+  border-top: 1px solid var(--navy-line);
+  color: var(--on-navy-muted);
+  font-size: var(--text-sm);
+}
+
+/* ==========================================================================
+   Motion — reveals only when JS runs and motion is allowed
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity var(--dur-slow) var(--ease-out),
+                transform 1.25s var(--ease-out);
+  }
+  .js .reveal.is-visible { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
