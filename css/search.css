@@ -1,1 +1,115 @@
-/* Command palette — implemented in feat/command-palette */
+/* Command palette (⌘K). Built by js/search.js. Tokens only. */
+.cp {
+  position: fixed;
+  inset: 0;
+  margin: 12vh auto 0;
+  width: min(640px, calc(100vw - 2rem));
+  max-width: none;
+  max-height: 76vh;
+  padding: 0;
+  overflow: hidden;
+  color: var(--on-navy);
+  background: var(--navy-900);
+  border: 1px solid var(--navy-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-float);
+  font-family: var(--font-body);
+}
+.cp::backdrop {
+  background: var(--scrim);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.cp[open] { animation: cp-in var(--dur-base) var(--ease-out); }
+.cp[open]::backdrop { animation: cp-fade var(--dur-base) var(--ease-out); }
+@keyframes cp-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+@keyframes cp-fade { from { opacity: 0; } }
+
+.cp__panel { display: flex; flex-direction: column; max-height: 76vh; }
+.cp__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--navy-line);
+}
+.cp__icon { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.cp__bar > .cp__icon { color: var(--on-navy-muted); }
+.cp__input {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-1) 0;
+  color: var(--on-navy);
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: var(--text-base);
+}
+.cp__input::placeholder { color: var(--on-navy-muted); }
+.cp__input:focus-visible { outline: none; }
+.cp .kbd { color: var(--on-navy-muted); background: none; font-family: var(--font-mono); }
+.cp__esc { cursor: pointer; }
+.cp__esc:hover { color: var(--on-navy); }
+
+.cp__chips { display: flex; flex-wrap: wrap; gap: var(--space-2); padding: var(--space-3) var(--space-4); }
+.cp__chip {
+  padding: var(--space-1) var(--space-3);
+  color: var(--on-navy-muted);
+  background: none;
+  border: 1px solid var(--navy-line);
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+.cp__chip:hover { color: var(--on-navy); background: var(--navy-800); }
+
+.cp__list { flex: 1; overflow-y: auto; padding: 0 var(--space-2) var(--space-2); overscroll-behavior: contain; }
+.cp__head {
+  padding: var(--space-3) var(--space-3) var(--space-1);
+  color: var(--on-navy-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cp__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+.cp__item[aria-selected="true"] { background: var(--navy-800); }
+.cp__item .cp__icon { color: var(--on-navy-muted); }
+.cp__item[aria-selected="true"] .cp__icon { color: var(--blush); }
+.cp__text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.cp__title { font-size: var(--text-sm); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cp__sub { color: var(--on-navy-muted); font-size: var(--text-xs); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cp__hint { visibility: hidden; color: var(--on-navy-muted); font-family: var(--font-mono); font-size: var(--text-sm); }
+.cp__item[aria-selected="true"] .cp__hint { visibility: visible; }
+.cp__empty { margin: 0; padding: var(--space-8) var(--space-4); color: var(--on-navy-muted); font-size: var(--text-sm); text-align: center; }
+.cp__empty[hidden] { display: none; }
+
+.cp__foot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  color: var(--on-navy-muted);
+  border-top: 1px solid var(--navy-line);
+  font-size: var(--text-xs);
+}
+.cp__foot-end { margin-left: auto; }
+
+@media (max-width: 600px) {
+  .cp { margin-top: 8vh; max-height: 80vh; }
+  .cp__panel { max-height: 80vh; }
+  .cp__foot span:first-child { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cp[open], .cp[open]::backdrop { animation: none; }
+  .cp__chip { transition: none; }
+}
