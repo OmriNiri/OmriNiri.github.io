@@ -5,8 +5,8 @@
 //   assets/img/og-image.png         (1200×630, from scripts/brand/og.html)
 // Run after changing colors: `npm run brand`. Needs Google Chrome / Chromium.
 
-import { readFileSync, writeFileSync, mkdtempSync, existsSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
+import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
+import { headless } from './lib/chrome.mjs';
 import { tmpdir } from 'node:os';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -29,24 +29,8 @@ writeFileSync(out('favicon.svg'), fill(tpl, ' rx="14"') + '\n');
 console.log('✓ favicon.svg');
 
 // 3. PNGs via headless Chrome.
-const chrome = [
-  process.env.CHROME_PATH,
-  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-  '/Applications/Chromium.app/Contents/MacOS/Chromium',
-  '/usr/bin/google-chrome',
-  '/usr/bin/chromium',
-  '/usr/bin/chromium-browser',
-].find((p) => p && existsSync(p));
-if (!chrome) {
-  console.error('✗ Chrome not found. Set CHROME_PATH to render PNGs.');
-  process.exit(1);
-}
 const shot = (url, file, w, h) =>
-  execFileSync(chrome, [
-    '--headless=new', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files',
-    '--force-device-scale-factor=1', `--window-size=${w},${h}`, '--virtual-time-budget=3000',
-    `--screenshot=${file}`, url,
-  ], { stdio: 'ignore' });
+  headless(['--force-device-scale-factor=1', `--window-size=${w},${h}`, '--virtual-time-budget=3000', `--screenshot=${file}`], url);
 
 const tmp = mkdtempSync(join(tmpdir(), 'brand-'));
 const touchHtml = join(tmp, 'touch.html');

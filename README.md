@@ -41,6 +41,8 @@ It is a static, single-page site built with plain HTML, CSS and vanilla JavaScri
 │   └── cv/                     # downloadable CV (PDF)
 ├── scripts/
 │   ├── build-brand.mjs         # npm run brand
+│   ├── build-cv.mjs            # npm run cv
+│   ├── lib/chrome.mjs          # shared headless-Chrome helper
 │   ├── check.mjs               # npm run check
 │   └── brand/                  # favicon + OG templates (use tokens)
 ├── docs/                       # brief + design references
@@ -60,6 +62,7 @@ It is a static, single-page site built with plain HTML, CSS and vanilla JavaScri
 | Text, projects, skills | `index.html` | — |
 | Animation speed or density | the `CONFIG` object at the top of each `js/animations/*.js` | — |
 | The OG image layout | `scripts/brand/og.html` | `npm run brand` |
+| The downloadable CV | the private master `cv/omriNiriCV.html` (gitignored; mark phone/address lines `data-private`) | `npm run cv` rebuilds `assets/cv/omri-niri-cv.pdf` and refuses if private data would leak |
 
 `npm run check` fails if a color is hard-coded outside `css/tokens.css`, if config and HTML drift apart, or if a phone number or street address appears in a tracked file.
 
@@ -78,6 +81,7 @@ Tooling (needs Node ≥ 20; no dependencies to install):
 npm run serve        # same as above
 npm run check        # consistency + privacy checks
 npm run brand        # regenerate favicon / touch icon / OG image from tokens (needs Chrome)
+npm run cv           # build the public CV PDF from the private master (needs Chrome)
 npm run lighthouse   # performance / a11y audit (server must be running)
 ```
 
