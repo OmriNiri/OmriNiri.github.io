@@ -61,6 +61,7 @@ It is a static, single-page site built with plain HTML, CSS and vanilla JavaScri
 | Command-palette entries | `SEARCH_ITEMS` in `js/config.js` | — |
 | Text, projects, skills | `index.html` | — |
 | Animation speed or density | the `CONFIG` object at the top of each `js/animations/*.js` | — |
+| How long each project's scroll phase lasts | `CONFIG.screens` in `js/animations/story.js` (`big`, `transition`, `hold`, in screens of scrolling; each one only affects its own phase) | — |
 | The OG image layout | `scripts/brand/og.html` | `npm run brand` |
 | The downloadable CV | the private master `cv/omriNiriCV.html` (gitignored; mark phone/address lines `data-private`) | `npm run cv` rebuilds `assets/cv/omri-niri-cv.pdf` and refuses if private data would leak |
 
