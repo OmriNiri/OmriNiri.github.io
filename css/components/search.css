@@ -113,3 +113,8 @@
   .cp[open], .cp[open]::backdrop { animation: none; }
   .cp__chip { transition: none; }
 }
+
+/* Touch devices: the footer only lists keyboard hints. */
+@media (hover: none) and (pointer: coarse) {
+  .cp__foot { display: none; }
+}
