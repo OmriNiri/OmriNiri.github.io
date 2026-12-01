@@ -200,6 +200,12 @@ code, kbd {
 }
 .search-trigger:hover { color: var(--on-navy); border-color: var(--on-navy-muted); }
 
+/* Touch devices have no keyboard shortcut to advertise. */
+@media (hover: none) and (pointer: coarse) {
+  .search-trigger { padding-right: var(--space-3); }
+  .search-trigger .kbd { display: none; }
+}
+
 @media (max-width: 47.99em) {
   .site-nav { display: none; }
   .search-trigger { margin-left: auto; }
