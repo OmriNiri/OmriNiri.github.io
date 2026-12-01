@@ -84,6 +84,8 @@ code, kbd {
   line-height: 1.4;
   letter-spacing: 0.04em;
 }
+/* The ⌘ glyph is drawn smaller than capitals in mono fonts; size it to match. */
+.kbd__cmd { margin-right: 0.1em; font-size: 1.35em; line-height: 1; }
 
 /* ==========================================================================
    Shared components
