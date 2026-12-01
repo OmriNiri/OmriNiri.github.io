@@ -32,7 +32,7 @@ function score(hay, title, q) {
 
 export function initSearch() {
   const isMac = /mac|iphone|ipad/i.test(navigator.userAgentData?.platform || navigator.platform || '');
-  document.querySelectorAll('[data-shortcut-label]').forEach((el) => { el.textContent = isMac ? '⌘K' : 'Ctrl K'; });
+  document.querySelectorAll('[data-shortcut-label]').forEach((el) => { el.innerHTML = isMac ? '<span class="kbd__cmd">⌘</span>K' : 'Ctrl K'; });
   const triggers = document.querySelectorAll('[data-search-trigger]');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let dlg, input, list, empty, shown = [], active = 0, opener = null;

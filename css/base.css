@@ -84,6 +84,8 @@ code, kbd {
   line-height: 1.4;
   letter-spacing: 0.04em;
 }
+/* The ⌘ glyph is drawn smaller than capitals in mono fonts; size it to match. */
+.kbd__cmd { margin-right: 0.1em; font-size: 1.35em; line-height: 1; }
 
 /* ==========================================================================
    Shared components
@@ -199,6 +201,12 @@ code, kbd {
   transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease;
 }
 .search-trigger:hover { color: var(--on-navy); border-color: var(--on-navy-muted); }
+
+/* Touch devices have no keyboard shortcut to advertise. */
+@media (hover: none) and (pointer: coarse) {
+  .search-trigger { padding-right: var(--space-3); }
+  .search-trigger .kbd { display: none; }
+}
 
 @media (max-width: 47.99em) {
   .site-nav { display: none; }
