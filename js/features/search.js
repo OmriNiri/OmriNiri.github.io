@@ -44,7 +44,7 @@ export function initSearch() {
     dlg.innerHTML = `<div class="cp__panel">
       <div class="cp__bar">${svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}
         <input class="cp__input" type="text" role="combobox" aria-expanded="true" aria-controls="cp-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Search sections, projects, links…" aria-label="Search">
-        <button class="kbd cp__esc" type="button" aria-label="Close search">Esc</button></div>
+        <button class="kbd cp__esc" type="button" aria-label="Close search"><span class="cp__esc-key">Esc</span>${svg('<path d="M6 6l12 12M18 6 6 18"/>')}</button></div>
       <div class="cp__chips">${CHIPS.map((c) => `<button class="cp__chip" type="button">${c}</button>`).join('')}</div>
       <div class="cp__list" id="cp-list" role="listbox" aria-label="Results"></div>
       <p class="cp__empty" role="status" hidden></p>

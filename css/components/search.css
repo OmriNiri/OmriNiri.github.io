@@ -50,6 +50,7 @@
 .cp .kbd { color: var(--on-navy-muted); background: none; font-family: var(--font-mono); }
 .cp__esc { cursor: pointer; }
 .cp__esc:hover { color: var(--on-navy); }
+.cp__esc .cp__icon { display: none; }
 
 .cp__chips { display: flex; flex-wrap: wrap; gap: var(--space-2); padding: var(--space-3) var(--space-4); }
 .cp__chip {
@@ -114,7 +115,10 @@
   .cp__chip { transition: none; }
 }
 
-/* Touch devices: the footer only lists keyboard hints. */
+/* Touch devices: no keyboard hints, and the close button shows an X. */
 @media (hover: none) and (pointer: coarse) {
   .cp__foot { display: none; }
+  .cp__esc { justify-content: center; flex: none; width: 2.5rem; height: 2.5rem; padding: 0; }
+  .cp__esc-key { display: none; }
+  .cp__esc .cp__icon { display: block; }
 }
